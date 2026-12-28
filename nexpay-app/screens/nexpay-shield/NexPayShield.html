@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NexPay Shield — Fraud &amp; Security Center</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              surface: "#0B0D10",
+              "on-surface": "#FFFFFF",
+              "surface-container-low": "#15181D",
+              "surface-container": "#1C2027",
+              "surface-container-high": "#252A33",
+              "on-surface-variant": "#A5A9B1",
+              primary: "#D4AF37",
+              "on-primary": "#0B0D10",
+              "primary-container": "#241A00",
+              "on-primary-container": "#F2D98D",
+              secondary: "#F2D98D",
+              "on-secondary": "#0B0D10",
+              outline: "#343A46",
+              "outline-variant": "#232730",
+              success: "#35C98A",
+              "on-success": "#0B0D10",
+              "success-container": "#0F2E22",
+              "on-success-container": "#35C98A",
+              error: "#F05B64",
+              "on-error": "#0B0D10",
+              "error-container": "#331317",
+              "on-error-container": "#F05B64",
+              warning: "#F2C94C",
+              "on-warning": "#0B0D10",
+              "warning-container": "#2E250B",
+              "on-warning-container": "#F2D98D",
+            },
+            borderRadius: {
+              sm: "4px",
+              DEFAULT: "6px",
+              md: "8px",
+              lg: "10px",
+              xl: "12px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "12px",
+              "gutter-lg": "16px",
+              "gutter-xl": "24px",
+              section: "28px",
+              "page-margin": "16px",
+            },
+            fontFamily: {
+              display: ['"Inter"', "sans-serif"],
+              headline: ['"Inter"', "sans-serif"],
+              title: ['"Inter"', "sans-serif"],
+              body: ['"Inter"', "sans-serif"],
+              label: ['"Inter"', "sans-serif"],
+              mono: ['"JetBrains Mono"', "monospace"],
+            },
+            fontSize: {
+              "display-lg": [
+                "40px",
+                {
+                  lineHeight: "48px",
+                  letterSpacing: "-0.75px",
+                  fontWeight: "700",
+                },
+              ],
+              "display-lg-mobile": [
+                "32px",
+                {
+                  lineHeight: "38px",
+                  letterSpacing: "-0.5px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.4px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-md": [
+                "22px",
+                {
+                  lineHeight: "28px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-sm": [
+                "18px",
+                {
+                  lineHeight: "24px",
+                  letterSpacing: "-0.15px",
+                  fontWeight: "600",
+                },
+              ],
+              "title-lg": [
+                "16px",
+                { lineHeight: "22px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-md": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "body-lg": [
+                "15px",
+                { lineHeight: "22px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-md": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-sm": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "400",
+                },
+              ],
+              "label-lg": [
+                "14px",
+                {
+                  lineHeight: "18px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "600",
+                },
+              ],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.3px",
+                  fontWeight: "500",
+                },
+              ],
+              "mono-md": [
+                "13px",
+                { lineHeight: "18px", letterSpacing: "0px", fontWeight: "500" },
+              ],
+              "mono-sm": [
+                "11px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "120ms",
+              "surface-enter": "220ms",
+              "surface-exit": "150ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined,
+      .material-symbols-rounded,
+      .material-symbols-sharp,
+      .material-icons {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body class="bg-surface text-on-surface font-body antialiased">
+    <div
+      class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface flex flex-col relative"
+      data-stitch-vh="min-h-[884px]===min-h-screen"
+    >
+      <!-- Contextual Header -->
+      <header
+        class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md"
+      >
+        <a
+          href="../home-dashboard/HomeDashboard.html"
+          aria-label="Back to Home"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors duration-state-change"
+        >
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <h1
+          class="font-headline text-headline-sm text-on-surface"
+          data-design-text-token="headline-sm"
+        >
+          NexPay Shield
+        </h1>
+        <span
+          class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-success-container text-success"
+        >
+          <span
+            class="material-symbols-outlined text-[20px]"
+            style="font-variation-settings: &#39;FILL&#39; 1;"
+            >verified_user</span
+          >
+        </span>
+      </header>
+
+      <main
+        class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-xl"
+      >
+        <!-- Protection Status Hero -->
+        <section
+          class="bg-surface-container border border-success/40 rounded-lg p-gutter-xl flex flex-col gap-gutter-md"
+        >
+          <div class="flex items-center justify-between">
+            <span
+              class="px-gutter-sm py-0.5 rounded-full bg-success-container text-success font-label text-label-sm"
+              >Real-time Guard Active</span
+            >
+            <span class="font-mono text-mono-md text-primary tabular-nums"
+              >98 / 100</span
+            >
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md text-on-surface">
+              Your UPI is Protected
+            </h2>
+            <p
+              class="font-body text-body-md text-on-surface-variant text-pretty"
+            >
+              NexPay Shield screens incoming collect requests, QR links, and
+              flagged beneficiary IDs before you enter your PIN.
+            </p>
+          </div>
+        </section>
+
+        <!-- Suspicious Payment Warning Interface -->
+        <section
+          class="flex flex-col gap-gutter-md"
+          aria-label="Active Fraud Alert"
+        >
+          <h2 class="font-headline text-title-lg text-on-surface">
+            Blocked Collect Request Alert
+          </h2>
+          <div
+            id="scamAlertCard"
+            role="alert"
+            data-component-id="alert-error"
+            data-component-type="alert"
+            data-component-variant="error"
+            class="bg-error-container border border-error/50 rounded-lg p-gutter-lg flex flex-col gap-gutter-md"
+          >
+            <div class="flex items-start gap-gutter-md">
+              <span
+                class="material-symbols-outlined text-error text-[24px] shrink-0"
+                aria-hidden="true"
+                >gpp_bad</span
+              >
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-on-surface"
+                  >High-Risk Collect Request Blocked</span
+                >
+                <p
+                  class="font-body text-body-sm text-on-error-container text-pretty"
+                >
+                  <strong class="font-mono">refund.desk99@ybl</strong> requested
+                  <strong class="tabular-nums">₹14,999.00</strong>. Entering
+                  your UPI PIN will <strong>deduct</strong> money, not credit a
+                  refund.
+                </p>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <button
+                id="blockScamBtn"
+                type="button"
+                class="bg-error text-on-error py-gutter-sm rounded-DEFAULT font-label text-label-md"
+              >
+                Block &amp; Report
+              </button>
+              <button
+                id="dismissScamBtn"
+                type="button"
+                class="bg-surface-container border border-outline text-on-surface py-gutter-sm rounded-DEFAULT font-label text-label-md"
+              >
+                Mark Safe
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Fraud Awareness & Safety Tips -->
+        <section
+          class="flex flex-col gap-gutter-md"
+          aria-label="Safety Guidelines"
+        >
+          <h2 class="font-headline text-title-lg text-on-surface">
+            UPI Safety Essentials
+          </h2>
+          <ul
+            data-component-id="list-leading-icon"
+            data-component-type="list"
+            data-component-variant="with-leading-icon"
+            class="bg-surface-container border border-outline-variant rounded-lg divide-y divide-outline-variant"
+          >
+            <li class="flex items-start gap-gutter-md p-gutter-lg">
+              <span
+                class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5"
+                aria-hidden="true"
+                >qr_code_scanner</span
+              >
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-on-surface"
+                  >QR Code Payment Safety</span
+                >
+                <span class="font-body text-body-sm text-on-surface-variant"
+                  >Scanning a QR code only sends money. Never scan a QR to
+                  receive cashback, lottery prizes, or OLX payments.</span
+                >
+              </div>
+            </li>
+            <li class="flex items-start gap-gutter-md p-gutter-lg">
+              <span
+                class="material-symbols-outlined text-warning text-[20px] shrink-0 mt-0.5"
+                aria-hidden="true"
+                >pin</span
+              >
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-on-surface"
+                  >UPI Collect Request Warning</span
+                >
+                <span class="font-body text-body-sm text-on-surface-variant"
+                  >You never need to enter your UPI PIN to receive money into
+                  your bank account.</span
+                >
+              </div>
+            </li>
+            <li class="flex items-start gap-gutter-md p-gutter-lg">
+              <span
+                class="material-symbols-outlined text-error text-[20px] shrink-0 mt-0.5"
+                aria-hidden="true"
+                >support_agent</span
+              >
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-on-surface"
+                  >Fake Customer-Care Numbers</span
+                >
+                <span class="font-body text-body-sm text-on-surface-variant"
+                  >NexPay never calls from 10-digit mobile numbers or asks you
+                  to install screen-sharing apps.</span
+                >
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Report Suspicious Activity & Emergency 1930 -->
+        <section
+          class="flex flex-col gap-gutter-md pb-gutter-xl"
+          aria-label="Report Fraud"
+        >
+          <div
+            class="bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md"
+          >
+            <div class="flex items-center justify-between">
+              <h3 class="font-title text-title-lg text-on-surface">
+                Emergency Fraud Helpline
+              </h3>
+              <span class="font-mono text-mono-md text-primary tabular-nums"
+                >Dial 1930</span
+              >
+            </div>
+            <p
+              class="font-body text-body-sm text-on-surface-variant text-pretty"
+            >
+              If you shared your UPI PIN or noticed an unauthorized debit, call
+              the National Cybercrime Helpline <strong>1930</strong> immediately
+              or file at <strong>cybercrime.gov.in</strong>.
+            </p>
+            <button
+              id="openReportBtn"
+              type="button"
+              class="w-full bg-primary text-on-primary py-gutter-md rounded-full font-label text-label-lg hover:bg-secondary transition-colors duration-state-change"
+            >
+              Report Suspicious Activity
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Report Fraud Modal -->
+      <div
+        id="reportModal"
+        hidden
+        class="fixed inset-0 z-40 bg-surface/90 flex items-end justify-center"
+      >
+        <div
+          class="w-full max-w-[390px] bg-surface-container border-t border-outline rounded-t-xl p-gutter-xl flex flex-col gap-gutter-lg"
+        >
+          <div class="flex items-center justify-between">
+            <h3 class="font-headline text-headline-sm text-on-surface">
+              Report Suspicious Activity
+            </h3>
+            <button
+              id="closeReportBtn"
+              type="button"
+              aria-label="Close"
+              class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant"
+            >
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+          <input
+            type="text"
+            placeholder="Suspicious UPI ID or Phone Number"
+            class="w-full bg-surface-container-low border border-outline rounded-DEFAULT px-gutter-lg py-gutter-md font-body text-body-md text-on-surface"
+          />
+          <textarea
+            rows="3"
+            placeholder="Describe what happened (e.g. fake refund call, suspicious collect link)"
+            class="w-full bg-surface-container-low border border-outline rounded-DEFAULT px-gutter-lg py-gutter-md font-body text-body-md text-on-surface"
+          ></textarea>
+          <button
+            id="submitReportBtn"
+            type="button"
+            class="w-full bg-error text-on-error py-gutter-md rounded-DEFAULT font-label text-label-lg"
+          >
+            Submit Fraud Report
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var scamCard = document.getElementById("scamAlertCard");
+        document
+          .getElementById("blockScamBtn")
+          .addEventListener("click", function () {
+            scamCard.innerHTML =
+              '<div class="flex items-center gap-gutter-md"><span class="material-symbols-outlined text-success text-[22px]">check_circle</span><span class="font-body text-body-md text-on-surface">refund.desk99@ybl blocked and reported to NPCI Fraud Registry.</span></div>';
+            scamCard.className =
+              "bg-success-container border border-success/40 rounded-lg p-gutter-lg";
+          });
+        document
+          .getElementById("dismissScamBtn")
+          .addEventListener("click", function () {
+            scamCard.hidden = true;
+          });
+
+        var reportModal = document.getElementById("reportModal");
+        document
+          .getElementById("openReportBtn")
+          .addEventListener("click", function () {
+            reportModal.hidden = false;
+          });
+        document
+          .getElementById("closeReportBtn")
+          .addEventListener("click", function () {
+            reportModal.hidden = true;
+          });
+        document
+          .getElementById("submitReportBtn")
+          .addEventListener("click", function () {
+            this.textContent = "Report Logged • Ref #NX9281";
+            setTimeout(function () {
+              reportModal.hidden = true;
+            }, 1200);
+          });
+      })();
+    </script>
+
+    <script src="../../js/polish.js"></script>
+  </body>
+</html>

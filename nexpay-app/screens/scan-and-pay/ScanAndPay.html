@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NexPay — Scan &amp; Pay</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              surface: "#0B0D10",
+              "on-surface": "#FFFFFF",
+              "surface-container-low": "#15181D",
+              "surface-container": "#1C2027",
+              "surface-container-high": "#252A33",
+              "on-surface-variant": "#A5A9B1",
+              primary: "#D4AF37",
+              "on-primary": "#0B0D10",
+              "primary-container": "#241A00",
+              "on-primary-container": "#F2D98D",
+              secondary: "#F2D98D",
+              "on-secondary": "#0B0D10",
+              outline: "#343A46",
+              "outline-variant": "#232730",
+              success: "#35C98A",
+              "on-success": "#0B0D10",
+              "success-container": "#0F2E22",
+              "on-success-container": "#35C98A",
+              error: "#F05B64",
+              "on-error": "#0B0D10",
+              "error-container": "#331317",
+              "on-error-container": "#F05B64",
+              warning: "#F2C94C",
+              "on-warning": "#0B0D10",
+              "warning-container": "#2E250B",
+              "on-warning-container": "#F2D98D",
+            },
+            borderRadius: {
+              sm: "4px",
+              DEFAULT: "6px",
+              md: "8px",
+              lg: "10px",
+              xl: "12px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "12px",
+              "gutter-lg": "16px",
+              "gutter-xl": "24px",
+              section: "28px",
+              "page-margin": "16px",
+            },
+            fontFamily: {
+              display: ['"Inter"', "sans-serif"],
+              headline: ['"Inter"', "sans-serif"],
+              title: ['"Inter"', "sans-serif"],
+              body: ['"Inter"', "sans-serif"],
+              label: ['"Inter"', "sans-serif"],
+              mono: ['"JetBrains Mono"', "monospace"],
+            },
+            fontSize: {
+              "display-lg": [
+                "40px",
+                {
+                  lineHeight: "48px",
+                  letterSpacing: "-0.75px",
+                  fontWeight: "700",
+                },
+              ],
+              "display-lg-mobile": [
+                "32px",
+                {
+                  lineHeight: "38px",
+                  letterSpacing: "-0.5px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.4px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-md": [
+                "22px",
+                {
+                  lineHeight: "28px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-sm": [
+                "18px",
+                {
+                  lineHeight: "24px",
+                  letterSpacing: "-0.15px",
+                  fontWeight: "600",
+                },
+              ],
+              "title-lg": [
+                "16px",
+                { lineHeight: "22px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-md": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "body-lg": [
+                "15px",
+                { lineHeight: "22px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-md": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-sm": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "400",
+                },
+              ],
+              "label-lg": [
+                "14px",
+                {
+                  lineHeight: "18px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "600",
+                },
+              ],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.3px",
+                  fontWeight: "500",
+                },
+              ],
+              "mono-md": [
+                "13px",
+                { lineHeight: "18px", letterSpacing: "0px", fontWeight: "500" },
+              ],
+              "mono-sm": [
+                "11px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "120ms",
+              "surface-enter": "220ms",
+              "surface-exit": "150ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined,
+      .material-symbols-rounded,
+      .material-symbols-sharp,
+      .material-icons {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body class="bg-surface text-on-surface font-body antialiased">
+    <div
+      class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface flex flex-col relative"
+      data-stitch-vh="min-h-[884px]===min-h-screen"
+    >
+      <!-- Header -->
+      <header
+        class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md"
+      >
+        <a
+          href="../home-dashboard/HomeDashboard.html"
+          aria-label="Back to Home"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors duration-state-change"
+        >
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </a>
+        <h1
+          class="font-headline text-headline-sm text-on-surface"
+          data-design-text-token="headline-sm"
+        >
+          Scan &amp; Pay
+        </h1>
+        <button
+          id="torchBtn"
+          type="button"
+          aria-label="Toggle flashlight"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container border border-outline-variant text-on-surface hover:text-primary transition-colors duration-state-change"
+        >
+          <span id="torchIcon" class="material-symbols-outlined text-[20px]"
+            >flashlight_off</span
+          >
+        </button>
+      </header>
+
+      <!-- Scanner Viewfinder -->
+      <main
+        class="flex-1 px-page-margin py-gutter-lg flex flex-col justify-between gap-gutter-xl"
+      >
+        <div class="flex flex-col items-center gap-gutter-lg pt-gutter-md">
+          <div
+            class="w-full aspect-square max-w-[280px] bg-surface-container-low border border-outline-variant rounded-xl relative flex flex-col items-center justify-center p-gutter-xl"
+          >
+            <!-- Gold Corner Brackets -->
+            <span
+              class="absolute top-4 left-4 w-7 h-7 border-t-2 border-l-2 border-primary rounded-tl-md"
+            ></span>
+            <span
+              class="absolute top-4 right-4 w-7 h-7 border-t-2 border-r-2 border-primary rounded-tr-md"
+            ></span>
+            <span
+              class="absolute bottom-4 left-4 w-7 h-7 border-b-2 border-l-2 border-primary rounded-bl-md"
+            ></span>
+            <span
+              class="absolute bottom-4 right-4 w-7 h-7 border-b-2 border-r-2 border-primary rounded-br-md"
+            ></span>
+
+            <span
+              class="material-symbols-outlined text-primary text-[64px] mb-gutter-sm"
+              >qr_code_2</span
+            >
+            <p
+              class="font-body text-body-sm text-on-surface-variant text-center"
+            >
+              Point camera at any BHIM UPI, PhonePe, GPay, or Paytm QR code
+            </p>
+          </div>
+
+          <div class="flex items-center gap-gutter-md">
+            <button
+              id="simulateScanBtn"
+              type="button"
+              class="inline-flex items-center gap-gutter-sm bg-primary text-on-primary px-gutter-xl py-gutter-md rounded-full font-label text-label-lg hover:bg-secondary transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-[20px]"
+                >center_focus_strong</span
+              >
+              <span data-design-text-token="label-lg"
+                >Simulate Merchant Scan</span
+              >
+            </button>
+          </div>
+          <button
+            style="display: flex; margin: 12px auto 0"
+            type="button"
+            aria-label="Upload QR from gallery"
+            class="inline-flex items-center justify-center w-11 h-11 rounded-DEFAULT bg-surface-container border border-outline text-on-surface hover:bg-surface-container-high"
+          >
+            <span class="material-symbols-outlined text-[20px]"
+              >photo_library</span
+            >
+          </button>
+        </div>
+
+        <!-- Recent Scanned Merchants -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-md text-on-surface-variant">
+              Recent Merchant QRs
+            </h2>
+            <a
+              href="../nexpay-shield/NexPayShield.html"
+              class="font-label text-label-sm text-success flex items-center gap-gutter-xs"
+            >
+              <span class="material-symbols-outlined text-[14px]"
+                >verified_user</span
+              >
+              <span>QR Safety</span>
+            </a>
+          </div>
+          <div class="grid grid-cols-1 gap-gutter-sm">
+            <button
+              type="button"
+              data-merchant="Third Wave Coffee"
+              data-upi="thirdwave.blr@okicici"
+              data-amt="420"
+              class="merchant-qr bg-surface-container border border-outline-variant rounded-md p-gutter-md flex items-center justify-between text-left hover:bg-surface-container-high"
+            >
+              <div class="flex items-center gap-gutter-md">
+                <div
+                  class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-primary"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >storefront</span
+                  >
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-title text-title-md text-on-surface"
+                    >Third Wave Coffee</span
+                  >
+                  <span class="font-mono text-mono-sm text-on-surface-variant"
+                    >thirdwave.blr@okicici</span
+                  >
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-primary text-[20px]"
+                >qr_code_scanner</span
+              >
+            </button>
+
+            <button
+              type="button"
+              data-merchant="Apollo Pharmacy"
+              data-upi="apollopharmacy@axisbank"
+              data-amt="685"
+              class="merchant-qr bg-surface-container border border-outline-variant rounded-md p-gutter-md flex items-center justify-between text-left hover:bg-surface-container-high"
+            >
+              <div class="flex items-center gap-gutter-md">
+                <div
+                  class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >local_pharmacy</span
+                  >
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-title text-title-md text-on-surface"
+                    >Apollo Pharmacy</span
+                  >
+                  <span class="font-mono text-mono-sm text-on-surface-variant"
+                    >apollopharmacy@axisbank</span
+                  >
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-primary text-[20px]"
+                >qr_code_scanner</span
+              >
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Scanned Merchant Payment Sheet -->
+      <div
+        id="paySheet"
+        hidden
+        class="fixed inset-0 z-40 bg-surface/90 flex items-end justify-center"
+      >
+        <div
+          class="w-full max-w-[390px] bg-surface-container border-t border-outline rounded-t-xl p-gutter-xl flex flex-col gap-gutter-lg"
+        >
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <span
+                class="material-symbols-outlined text-success text-[20px]"
+                style="font-variation-settings: &#39;FILL&#39; 1;"
+                >verified</span
+              >
+              <span class="font-label text-label-md text-success"
+                >Verified Merchant QR</span
+              >
+            </div>
+            <button
+              id="closeSheetBtn"
+              type="button"
+              aria-label="Close"
+              class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant"
+            >
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h3
+              id="sheetMerchant"
+              class="font-headline text-headline-md text-on-surface"
+            >
+              Third Wave Coffee
+            </h3>
+            <span
+              id="sheetUpi"
+              class="font-mono text-mono-sm text-on-surface-variant"
+              >thirdwave.blr@okicici</span
+            >
+          </div>
+
+          <div
+            class="bg-surface-container-low border border-outline rounded-md p-gutter-lg flex items-baseline justify-center gap-gutter-xs"
+          >
+            <span class="font-headline text-headline-md text-primary">₹</span>
+            <input
+              id="sheetAmount"
+              type="number"
+              value="420"
+              class="w-36 bg-transparent border-0 text-center font-display text-display-lg-mobile text-on-surface tabular-nums focus:ring-0 p-0"
+            />
+          </div>
+
+          <div id="sheetStatus" class="flex flex-col gap-gutter-md">
+            <button
+              id="confirmQrPayBtn"
+              type="button"
+              class="w-full bg-primary text-on-primary py-gutter-lg rounded-full font-label text-label-lg hover:bg-secondary"
+            >
+              Pay via HDFC Bank •• 4821
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var torchOn = false;
+        document
+          .getElementById("torchBtn")
+          .addEventListener("click", function () {
+            torchOn = !torchOn;
+            document.getElementById("torchIcon").textContent = torchOn
+              ? "flashlight_on"
+              : "flashlight_off";
+            this.classList.toggle("text-primary", torchOn);
+          });
+
+        var paySheet = document.getElementById("paySheet");
+        var sheetMerchant = document.getElementById("sheetMerchant");
+        var sheetUpi = document.getElementById("sheetUpi");
+        var sheetAmount = document.getElementById("sheetAmount");
+        var sheetStatus = document.getElementById("sheetStatus");
+
+        function openMerchant(name, upi, amt) {
+          sheetMerchant.textContent = name;
+          sheetUpi.textContent = upi;
+          sheetAmount.value = amt;
+          sheetStatus.innerHTML =
+            '<button id="confirmQrPayBtn" type="button" class="w-full bg-primary text-on-primary py-gutter-lg rounded-DEFAULT font-label text-label-lg hover:bg-secondary">Pay ₹' +
+            amt +
+            " via HDFC Bank •• 4821</button>";
+          paySheet.hidden = false;
+          document
+            .getElementById("confirmQrPayBtn")
+            .addEventListener("click", function () {
+              var finalAmt = Number(sheetAmount.value || 0).toLocaleString(
+                "en-IN",
+                { minimumFractionDigits: 2 },
+              );
+              sheetStatus.innerHTML =
+                '<div class="bg-success-container border border-success/40 rounded-md p-gutter-lg flex flex-col items-center gap-gutter-sm text-center">' +
+                '<span class="material-symbols-outlined text-success text-[32px]">check_circle</span>' +
+                '<p class="font-title text-title-lg text-on-surface tabular-nums">Paid ₹' +
+                finalAmt +
+                "</p>" +
+                '<p class="font-mono text-mono-sm text-on-surface-variant">UTR: 434891028475</p>' +
+                "</div>" +
+                '<a href="../home-dashboard/HomeDashboard.html" class="w-full text-center bg-primary text-on-primary py-gutter-md rounded-DEFAULT font-label text-label-lg">Done</a>';
+            });
+        }
+
+        document
+          .getElementById("simulateScanBtn")
+          .addEventListener("click", function () {
+            openMerchant("Third Wave Coffee", "thirdwave.blr@okicici", "420");
+          });
+
+        document.querySelectorAll(".merchant-qr").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            openMerchant(
+              btn.getAttribute("data-merchant"),
+              btn.getAttribute("data-upi"),
+              btn.getAttribute("data-amt"),
+            );
+          });
+        });
+
+        document
+          .getElementById("closeSheetBtn")
+          .addEventListener("click", function () {
+            paySheet.hidden = true;
+          });
+      })();
+    </script>
+
+    <script src="../../js/polish.js"></script>
+  </body>
+</html>

@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NexPay — UPI PIN Authentication</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              surface: "#0B0D10",
+              "on-surface": "#FFFFFF",
+              "surface-container-low": "#15181D",
+              "surface-container": "#1C2027",
+              "surface-container-high": "#252A33",
+              "on-surface-variant": "#A5A9B1",
+              primary: "#D4AF37",
+              "on-primary": "#0B0D10",
+              "primary-container": "#241A00",
+              "on-primary-container": "#F2D98D",
+              secondary: "#F2D98D",
+              "on-secondary": "#0B0D10",
+              outline: "#343A46",
+              "outline-variant": "#232730",
+              success: "#35C98A",
+              "on-success": "#0B0D10",
+              "success-container": "#0F2E22",
+              "on-success-container": "#35C98A",
+              error: "#F05B64",
+              "on-error": "#0B0D10",
+              "error-container": "#331317",
+              "on-error-container": "#F05B64",
+              warning: "#F2C94C",
+              "on-warning": "#0B0D10",
+              "warning-container": "#2E250B",
+              "on-warning-container": "#F2D98D",
+            },
+            borderRadius: {
+              sm: "4px",
+              DEFAULT: "6px",
+              md: "8px",
+              lg: "10px",
+              xl: "12px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "12px",
+              "gutter-lg": "16px",
+              "gutter-xl": "24px",
+              section: "28px",
+              "page-margin": "16px",
+            },
+            fontFamily: {
+              display: ['"Inter"', "sans-serif"],
+              headline: ['"Inter"', "sans-serif"],
+              title: ['"Inter"', "sans-serif"],
+              body: ['"Inter"', "sans-serif"],
+              label: ['"Inter"', "sans-serif"],
+              mono: ['"JetBrains Mono"', "monospace"],
+            },
+            fontSize: {
+              "display-lg": [
+                "40px",
+                {
+                  lineHeight: "48px",
+                  letterSpacing: "-0.75px",
+                  fontWeight: "700",
+                },
+              ],
+              "display-lg-mobile": [
+                "32px",
+                {
+                  lineHeight: "38px",
+                  letterSpacing: "-0.5px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.4px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-md": [
+                "22px",
+                {
+                  lineHeight: "28px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-sm": [
+                "18px",
+                {
+                  lineHeight: "24px",
+                  letterSpacing: "-0.15px",
+                  fontWeight: "600",
+                },
+              ],
+              "title-lg": [
+                "16px",
+                { lineHeight: "22px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-md": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "body-lg": [
+                "15px",
+                { lineHeight: "22px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-md": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-sm": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "400",
+                },
+              ],
+              "label-lg": [
+                "14px",
+                {
+                  lineHeight: "18px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "600",
+                },
+              ],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.3px",
+                  fontWeight: "500",
+                },
+              ],
+              "mono-md": [
+                "13px",
+                { lineHeight: "18px", letterSpacing: "0px", fontWeight: "500" },
+              ],
+              "mono-sm": [
+                "11px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "120ms",
+              "surface-enter": "220ms",
+              "surface-exit": "150ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined,
+      .material-symbols-rounded,
+      .material-symbols-sharp,
+      .material-icons {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+    </style>
+  </head>
+  <body class="bg-surface text-on-surface font-body antialiased">
+    <div
+      class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface flex flex-col justify-between"
+      data-stitch-vh="min-h-[884px]===min-h-screen"
+    >
+      <!-- NPCI Bank Header Bar -->
+      <header
+        class="bg-surface-container-low border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between"
+      >
+        <div class="flex flex-col">
+          <span id="bankLabel" class="font-title text-title-md text-on-surface"
+            >HDFC Bank •• 4821</span
+          >
+          <span class="font-mono text-mono-sm text-primary uppercase"
+            >UPI PIN Verification</span
+          >
+        </div>
+        <a
+          id="cancelPinBtn"
+          href="../confirm-payment/ConfirmPayment.html"
+          class="px-gutter-md py-gutter-xs rounded-DEFAULT bg-surface-container border border-outline-variant font-label text-label-md text-on-surface-variant hover:text-on-surface"
+          >Cancel</a
+        >
+      </header>
+
+      <!-- Transaction Strip -->
+      <div
+        class="bg-surface-container border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between"
+      >
+        <div class="flex flex-col min-w-0">
+          <span class="font-body text-body-sm text-on-surface-variant"
+            >To:
+            <strong id="pinRecName" class="text-on-surface"
+              >Priya Sharma</strong
+            ></span
+          >
+          <span
+            id="pinRecUpi"
+            class="font-mono text-mono-sm text-on-surface-variant truncate"
+            >priya.sharma@okhdfcbank</span
+          >
+        </div>
+        <span
+          id="pinAmt"
+          class="font-headline text-headline-sm text-primary tabular-nums shrink-0"
+          >₹2,500.00</span
+        >
+      </div>
+
+      <!-- PIN Dots Area -->
+      <main
+        class="flex-1 px-page-margin flex flex-col items-center justify-center gap-gutter-xl"
+      >
+        <div class="flex flex-col items-center gap-gutter-sm">
+          <h1 class="font-headline text-headline-sm text-on-surface">
+            Enter 6-Digit UPI PIN
+          </h1>
+          <p class="font-body text-body-sm text-on-surface-variant">
+            Authorize debit from your linked bank account
+          </p>
+        </div>
+
+        <div
+          id="pinDisplay"
+          class="flex items-center justify-center gap-gutter-md"
+        >
+          <span
+            class="w-4 h-4 rounded-full border-2 border-outline bg-surface-container-low"
+          ></span>
+          <span
+            class="w-4 h-4 rounded-full border-2 border-outline bg-surface-container-low"
+          ></span>
+          <span
+            class="w-4 h-4 rounded-full border-2 border-outline bg-surface-container-low"
+          ></span>
+          <span
+            class="w-4 h-4 rounded-full border-2 border-outline bg-surface-container-low"
+          ></span>
+          <span
+            class="w-4 h-4 rounded-full border-2 border-outline bg-surface-container-low"
+          ></span>
+          <span
+            class="w-4 h-4 rounded-full border-2 border-outline bg-surface-container-low"
+          ></span>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs text-on-surface-variant">
+          <span class="material-symbols-outlined text-success text-[16px]"
+            >lock</span
+          >
+          <span class="font-body text-body-sm"
+            >Prototype: payment is simulated</span
+          >
+        </div>
+      </main>
+
+      <!-- Custom Numeric Keypad -->
+      <footer
+        class="bg-surface-container-low border-t border-outline-variant p-gutter-lg"
+      >
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button
+            type="button"
+            data-num="1"
+            class="num-key py-gutter-lg rounded-DEFAULT bg-surface-container hover:bg-surface-container-high font-headline text-headline-md text-on-surface tabular-nums"
+          >
+            1
+          </button>
+          <button
+            type="button"
+            data-num="2"
+            class="num-key py-gutter-lg rounded-DEFAULT bg-surface-container hover:bg-surface-container-high font-headline text-headline-md text-on-surface tabular-nums"
+          >
+            2
+          </button>
+          <button
+            type="button"
+            data-num="3"
+            class="num-key py-gutter-lg rounded-DEFAULT bg-surface-container hover:bg-surface-container-high font-headline text-headline-md text-on-surface tabular-nums"
+          >
+            3
+          </button>
+          <button
+            type="button"
+            data-num="4"
+            class="num-key py-gutter-lg rounded-DEFAULT bg-surface-container hover:bg-surface-container-high font-headline text-headline-md text-on-surface tabular-nums"
+          >
+            4
+          </button>
+          <button
+            type="button"
+            data-num="5"
+            class="num-key py-gutter-lg rounded-DEFAULT bg-surface-container hover:bg-surface-container-high font-headline text-headline-md text-on-surface tabular-nums"
+          >
+            5
+          </button>
+          <button
+            type="button"
+            data-num="6"
+            class="num-key py-gutter-lg rounded-DEFAULT bg-surface-container hover:bg-surface-container-high font-headline text-headline-md text-on-surface tabular-nums"
+          >
+            6
+          </button>
+          <button
+            type="button"
+            data-num="7"
+            class="num-key py-gutter-lg rounded-DEFAULT bg-surface-container hover:bg-surface-container-high font-headline text-headline-md text-on-surface tabular-nums"
+          >
+            7
+          </button>
+          <button
+            type="button"
+            data-num="8"
+            class="num-key py-gutter-lg rounded-DEFAULT bg-surface-container hover:bg-surface-container-high font-headline text-headline-md text-on-surface tabular-nums"
+          >
+            8
+          </button>
+          <button
+            type="button"
+            data-num="9"
+            class="num-key py-gutter-lg rounded-DEFAULT bg-surface-container hover:bg-surface-container-high font-headline text-headline-md text-on-surface tabular-nums"
+          >
+            9
+          </button>
+          <button
+            type="button"
+            id="backspaceKey"
+            aria-label="Backspace"
+            class="py-gutter-lg rounded-DEFAULT bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant"
+          >
+            <span class="material-symbols-outlined text-[24px]">backspace</span>
+          </button>
+          <button
+            type="button"
+            data-num="0"
+            class="num-key py-gutter-lg rounded-DEFAULT bg-surface-container hover:bg-surface-container-high font-headline text-headline-md text-on-surface tabular-nums"
+          >
+            0
+          </button>
+          <button
+            type="button"
+            id="submitPinKey"
+            aria-label="Submit UPI PIN"
+            class="py-gutter-lg rounded-DEFAULT bg-primary text-on-primary hover:bg-secondary flex items-center justify-center"
+          >
+            <span class="material-symbols-outlined text-[26px]">check</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var name = params.get("name") || "Priya Sharma";
+        var upi = params.get("upi") || "priya.sharma@okhdfcbank";
+        var avatar = params.get("avatar") || "avatar_priya.jpg";
+        var amount = Number(params.get("amount") || 2500);
+        var bank = params.get("bank") || "HDFC Bank •• 4821";
+        var note = params.get("note") || "";
+
+        document.getElementById("bankLabel").textContent = bank;
+        document.getElementById("pinRecName").textContent = name;
+        document.getElementById("pinRecUpi").textContent = upi;
+        document.getElementById("pinAmt").textContent =
+          "₹" +
+          amount.toLocaleString("en-IN", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          });
+        document.getElementById("cancelPinBtn").href =
+          "../confirm-payment/ConfirmPayment.html?" + params.toString();
+
+        var pin = "";
+        var dots = document.querySelectorAll("#pinDisplay span");
+        function updateDots() {
+          dots.forEach(function (d, i) {
+            d.className =
+              i < pin.length
+                ? "w-4 h-4 rounded-full bg-primary border-2 border-primary"
+                : "w-4 h-4 rounded-full border-2 border-outline bg-surface-container-low";
+          });
+        }
+
+        function proceed() {
+          var next = new URLSearchParams({
+            name: name,
+            upi: upi,
+            avatar: avatar,
+            amount: String(amount),
+            bank: bank,
+            note: note,
+          });
+          window.location.href =
+            "../payment-success/PaymentSuccess.html?" + next.toString();
+        }
+
+        document.querySelectorAll(".num-key").forEach(function (k) {
+          k.addEventListener("click", function () {
+            if (pin.length < 6) {
+              pin += k.getAttribute("data-num");
+              updateDots();
+            }
+          });
+        });
+
+        document
+          .getElementById("backspaceKey")
+          .addEventListener("click", function () {
+            pin = pin.slice(0, -1);
+            updateDots();
+          });
+
+        document
+          .getElementById("submitPinKey")
+          .addEventListener("click", function () {
+            if (pin.length >= 4) proceed();
+          });
+      })();
+    </script>
+
+    <script src="../../js/polish.js"></script>
+  </body>
+</html>

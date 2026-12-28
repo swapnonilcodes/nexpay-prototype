@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Bank Transfer</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #0b0d10;
+        color: #fff;
+        font:
+          14px/1.5 Inter,
+          system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 390px;
+        margin: auto;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      a {
+        color: #d4af37;
+        text-decoration: none;
+      }
+      label {
+        color: #a5a9b1;
+      }
+      input,
+      button {
+        font: inherit;
+        width: 100%;
+        padding: 14px;
+        border-radius: 12px;
+        border: 1px solid #343a46;
+        background: #15181d;
+        color: #fff;
+      }
+      button {
+        background: #d4af37;
+        color: #000;
+        font-weight: 600;
+        border: 0;
+        cursor: pointer;
+      }
+      .card {
+        background: #1c2027;
+        border: 1px solid #d4af37;
+        border-radius: 12px;
+        padding: 16px;
+      }
+      #err {
+        color: #f05b64;
+        min-height: 20px;
+        margin: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a href="../home-dashboard/HomeDashboard.html">← Home</a>
+      <h1>Bank Transfer</h1>
+      <label for="acc">Account number</label
+      ><input id="acc" inputmode="numeric" maxlength="18" autocomplete="off" />
+      <label for="acc2">Confirm account number</label
+      ><input
+        id="acc2"
+        type="password"
+        inputmode="numeric"
+        maxlength="18"
+        autocomplete="off"
+      />
+      <label for="ifsc">IFSC code</label
+      ><input
+        id="ifsc"
+        maxlength="11"
+        placeholder="SBIN0001234"
+        autocomplete="off"
+      />
+      <p id="err" role="alert"></p>
+      <button id="fetch" type="button">Fetch payee details</button>
+      <div id="found" hidden>
+        <div class="card">
+          <small>Payee found (simulated)</small>
+          <h2 id="who"></h2>
+          <div id="info"></div>
+        </div>
+        <p>
+          <label for="sum">Amount (₹)</label
+          ><input id="sum" type="number" min="1" />
+        </p>
+        <button id="ok" type="button">PROCEED TO PAY</button>
+      </div>
+    </main>
+    <script>
+      (function () {
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var banks = {
+          SBIN: "State Bank of India",
+          HDFC: "HDFC Bank",
+          ICIC: "ICICI Bank",
+          UTIB: "Axis Bank",
+          PUNB: "Punjab National Bank",
+        };
+        var names = [
+          "Amit Verma",
+          "Sneha Iyer",
+          "Rahul Ghosh",
+          "Neha Kapoor",
+          "Sourav Dutta",
+        ];
+        var payee = null;
+        ["acc", "acc2", "ifsc"].forEach(function (id) {
+          $(id).addEventListener("input", function () {
+            payee = null;
+            $("found").hidden = true;
+            $("err").textContent = "";
+          });
+        });
+        $("fetch").addEventListener("click", function () {
+          var acc = $("acc").value.trim(),
+            code = $("ifsc").value.trim().toUpperCase();
+          if (!/^\d{9,18}$/.test(acc))
+            return ($("err").textContent =
+              "Enter a 9 to 18 digit account number.");
+          if (acc !== $("acc2").value.trim())
+            return ($("err").textContent = "The account numbers do not match.");
+          if (!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(code))
+            return ($("err").textContent =
+              "Enter a valid IFSC, such as SBIN0001234.");
+          // demo lookup: a real app would ask a banking partner
+          var sum = acc.split("").reduce(function (t, d) {
+            return t + Number(d);
+          }, 0);
+          payee = {
+            name: names[sum % names.length],
+            bank: banks[code.slice(0, 4)] || "Demo Bank",
+            last: acc.slice(-4),
+            code: code,
+          };
+          $("who").textContent = payee.name;
+          $("info").textContent =
+            payee.bank + " • A/c •• " + payee.last + " • " + code;
+          $("found").hidden = false;
+        });
+        $("ok").addEventListener("click", function () {
+          var amount = Number($("sum").value);
+          if (!payee || !(amount > 0))
+            return ($("err").textContent = "Enter an amount above ₹0.");
+          location.href =
+            "../upi-pin/UpiPinAuth.html?" +
+            new URLSearchParams({
+              name: payee.name,
+              upi: "A/c ••" + payee.last + " " + payee.code,
+              amount: amount,
+              from: "bank",
+            });
+        });
+      })();
+    </script>
+    <script src="../../js/polish.js"></script>
+  </body>
+</html>

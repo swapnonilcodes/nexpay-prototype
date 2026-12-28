@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>NexPay — Profile Setup (Two-Card)</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              surface: "#0B0D10",
+              "on-surface": "#FFFFFF",
+              "surface-container-low": "#15181D",
+              "surface-container": "#1C2027",
+              "surface-container-high": "#252A33",
+              "on-surface-variant": "#A5A9B1",
+              primary: "#D4AF37",
+              "on-primary": "#0B0D10",
+              "primary-container": "#241A00",
+              "on-primary-container": "#F2D98D",
+              secondary: "#F2D98D",
+              "on-secondary": "#0B0D10",
+              outline: "#343A46",
+              "outline-variant": "#232730",
+              success: "#35C98A",
+              "on-success": "#0B0D10",
+              "success-container": "#0F2E22",
+              "on-success-container": "#35C98A",
+              error: "#F05B64",
+              "on-error": "#0B0D10",
+              "error-container": "#331317",
+              "on-error-container": "#F05B64",
+              warning: "#F2C94C",
+              "on-warning": "#0B0D10",
+              "warning-container": "#2E250B",
+              "on-warning-container": "#F2D98D",
+            },
+            borderRadius: {
+              sm: "4px",
+              DEFAULT: "6px",
+              md: "8px",
+              lg: "10px",
+              xl: "12px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "12px",
+              "gutter-lg": "16px",
+              "gutter-xl": "24px",
+              section: "28px",
+              "page-margin": "16px",
+            },
+            fontFamily: {
+              display: ['"Inter"', "sans-serif"],
+              headline: ['"Inter"', "sans-serif"],
+              title: ['"Inter"', "sans-serif"],
+              body: ['"Inter"', "sans-serif"],
+              label: ['"Inter"', "sans-serif"],
+              mono: ['"JetBrains Mono"', "monospace"],
+            },
+            fontSize: {
+              "display-lg": [
+                "40px",
+                {
+                  lineHeight: "48px",
+                  letterSpacing: "-0.75px",
+                  fontWeight: "700",
+                },
+              ],
+              "display-lg-mobile": [
+                "32px",
+                {
+                  lineHeight: "38px",
+                  letterSpacing: "-0.5px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.4px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-md": [
+                "22px",
+                {
+                  lineHeight: "28px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-sm": [
+                "18px",
+                {
+                  lineHeight: "24px",
+                  letterSpacing: "-0.15px",
+                  fontWeight: "600",
+                },
+              ],
+              "title-lg": [
+                "16px",
+                { lineHeight: "22px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-md": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "body-lg": [
+                "15px",
+                { lineHeight: "22px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-md": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-sm": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "400",
+                },
+              ],
+              "label-lg": [
+                "14px",
+                {
+                  lineHeight: "18px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "600",
+                },
+              ],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.3px",
+                  fontWeight: "500",
+                },
+              ],
+              "mono-md": [
+                "13px",
+                { lineHeight: "18px", letterSpacing: "0px", fontWeight: "500" },
+              ],
+              "mono-sm": [
+                "11px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "120ms",
+              "surface-enter": "220ms",
+              "surface-exit": "150ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined,
+      .material-symbols-rounded,
+      .material-symbols-sharp,
+      .material-icons {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .animate-spin-slow {
+        animation: spin 0.9s linear infinite;
+      }
+    </style>
+  </head>
+  <body class="bg-surface text-on-surface font-body antialiased">
+    <div
+      class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface flex flex-col justify-between px-page-margin pt-gutter-lg pb-gutter-xl gap-gutter-lg"
+      data-stitch-vh="min-h-[884px]===min-h-screen"
+    >
+      <!-- Header & 3-Step Registration Progress -->
+      <header class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <a
+            href="../otp-verification-card/OtpVerificationCard.html"
+            aria-label="Back to OTP Verification"
+            class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-[20px]"
+              >arrow_back</span
+            >
+          </a>
+          <span
+            class="px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-md text-primary tabular-nums"
+            data-design-text-token="label-md"
+            >Step 3 of 3</span
+          >
+        </div>
+        <div
+          aria-label="Registration progress: Step 3 of 3"
+          class="grid grid-cols-3 gap-gutter-xs"
+        >
+          <div class="h-1 rounded-full bg-primary"></div>
+          <div class="h-1 rounded-full bg-primary"></div>
+          <div class="h-1 rounded-full bg-primary"></div>
+        </div>
+      </header>
+
+      <!-- Top-Aligned Two-Card Layout -->
+      <main class="flex-1 flex flex-col gap-gutter-xl pt-gutter-md">
+        <!-- Lead Icon + Headline -->
+        <div class="flex flex-col gap-gutter-md">
+          <div
+            class="w-12 h-12 rounded-xl bg-primary-container border border-primary/40 flex items-center justify-center"
+          >
+            <span
+              class="material-symbols-outlined text-primary text-[24px]"
+              style="font-variation-settings: &#39;FILL&#39; 1;"
+              >account_circle</span
+            >
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h1
+              class="font-headline text-headline-lg text-on-surface"
+              data-design-text-token="headline-lg"
+            >
+              Set up your profile
+            </h1>
+            <p
+              class="font-body text-body-md text-on-surface-variant text-pretty"
+              data-design-text-token="body-md"
+            >
+              Add your personal details and choose your @nexpay handle.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 1: Personal Identity -->
+        <section
+          aria-label="Personal Details Card"
+          class="bg-surface-container border border-primary/30 rounded-xl p-gutter-xl flex flex-col gap-gutter-md"
+        >
+          <!-- Optional Photo Row -->
+          <div
+            class="flex items-center gap-gutter-md pb-gutter-md border-b border-outline-variant"
+          >
+            <div class="relative shrink-0">
+              <button
+                id="avatarTrigger"
+                type="button"
+                aria-label="Upload profile photo"
+                class="w-12 h-12 rounded-full overflow-hidden border-2 border-primary/70 bg-surface-container-high flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-primary"
+              >
+                <span
+                  id="avatarPlaceholderIcon"
+                  class="material-symbols-outlined text-primary text-[24px]"
+                  >person</span
+                >
+                <img
+                  id="avatarPreview"
+                  hidden
+                  src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                  alt="Profile photo preview"
+                  class="w-full h-full object-cover"
+                />
+              </button>
+              <button
+                id="editAvatarBtn"
+                type="button"
+                aria-label="Add or change profile photo"
+                class="absolute bottom-0 right-0 w-5 h-5 rounded-full bg-primary text-on-primary border-2 border-surface flex items-center justify-center hover:bg-secondary transition-colors duration-state-change"
+              >
+                <span class="material-symbols-outlined text-[12px]"
+                  >photo_camera</span
+                >
+              </button>
+              <input
+                id="avatarFileInput"
+                type="file"
+                accept="image/*"
+                class="hidden"
+              />
+            </div>
+            <div class="flex flex-col gap-gutter-xs min-w-0 flex-1">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="font-title text-title-md text-on-surface"
+                  >Profile Photo</span
+                >
+                <span
+                  class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high font-label text-label-sm text-on-surface-variant"
+                  >Optional</span
+                >
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <button
+                  id="uploadPhotoTextBtn"
+                  type="button"
+                  class="font-label text-label-sm text-primary hover:text-secondary transition-colors duration-state-change"
+                >
+                  Upload Photo
+                </button>
+                <button
+                  id="removeAvatarBtn"
+                  hidden
+                  type="button"
+                  class="font-label text-label-sm text-error hover:opacity-80 transition-opacity duration-state-change"
+                >
+                  Remove
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full Name -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <label
+                for="nameInput"
+                class="font-label text-label-md text-on-surface-variant"
+                >Full Name</label
+              >
+              <span
+                id="nameValidBadge"
+                hidden
+                class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-success"
+              >
+                <span class="material-symbols-outlined text-[14px]"
+                  >check_circle</span
+                >
+                <span>Valid</span>
+              </span>
+            </div>
+            <input
+              id="nameInput"
+              type="text"
+              autocomplete="name"
+              placeholder="Enter your full name"
+              class="w-full h-11 bg-surface-container-low border border-outline rounded-lg px-gutter-md font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change"
+            />
+            <span
+              id="nameError"
+              hidden
+              role="alert"
+              class="font-body text-body-sm text-error"
+              >Enter at least 2 characters using letters only.</span
+            >
+          </div>
+
+          <!-- Email Address -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <label
+                for="emailInput"
+                class="font-label text-label-md text-on-surface-variant"
+                >Email Address</label
+              >
+              <span
+                id="emailValidBadge"
+                hidden
+                class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-success"
+              >
+                <span class="material-symbols-outlined text-[14px]"
+                  >check_circle</span
+                >
+                <span>Valid</span>
+              </span>
+            </div>
+            <input
+              id="emailInput"
+              type="email"
+              autocomplete="email"
+              placeholder="name@example.com"
+              class="w-full h-11 bg-surface-container-low border border-outline rounded-lg px-gutter-md font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change"
+            />
+            <span
+              id="emailError"
+              hidden
+              role="alert"
+              class="font-body text-body-sm text-error"
+              >Enter a valid email (e.g. name@example.com).</span
+            >
+          </div>
+        </section>
+
+        <!-- Card 2: Dedicated UPI Handle Card -->
+        <section
+          aria-label="UPI Handle Card"
+          class="bg-surface-container border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-xs"
+        >
+          <div class="flex items-center justify-between">
+            <label
+              for="upiHandleInput"
+              class="font-label text-label-md text-on-surface"
+              >Preferred UPI ID</label
+            >
+            <span
+              id="upiStatus"
+              class="font-label text-label-sm text-on-surface-variant"
+              >Unique handle</span
+            >
+          </div>
+          <div
+            id="upiBox"
+            class="flex items-center gap-gutter-sm bg-surface-container-low border border-outline rounded-lg pl-gutter-md pr-gutter-xs h-11 focus-within:border-primary transition-colors duration-state-change"
+          >
+            <input
+              id="upiHandleInput"
+              type="text"
+              autocapitalize="none"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="your.name"
+              class="w-full bg-transparent border-0 p-0 font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant/70 focus:ring-0"
+            />
+            <span
+              class="px-gutter-sm py-gutter-xs rounded bg-primary-container border border-primary/30 font-mono text-mono-sm text-primary shrink-0"
+              >@nexpay</span
+            >
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant">
+            Letters, numbers, . or _ (min 3 chars).
+          </p>
+          <div
+            id="upiSuggestions"
+            hidden
+            class="flex flex-wrap items-center gap-gutter-xs"
+          ></div>
+        </section>
+
+        <p
+          id="setupFeedback"
+          hidden
+          role="status"
+          class="font-body text-body-sm text-center"
+        ></p>
+      </main>
+
+      <!-- Complete Setup -->
+      <footer class="pt-gutter-sm pb-gutter-xs">
+        <button
+          id="completeSetupBtn"
+          type="button"
+          disabled
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          class="w-full inline-flex items-center justify-center gap-gutter-sm bg-surface-container-high border border-outline text-on-surface-variant py-gutter-lg rounded-full font-label text-title-md cursor-not-allowed transition-colors duration-state-change"
+        >
+          <span
+            id="setupSpinner"
+            hidden
+            class="material-symbols-outlined text-[18px] animate-spin-slow"
+            >progress_activity</span
+          >
+          <span id="setupBtnText" data-design-text-token="title-md"
+            >Complete Setup</span
+          >
+        </button>
+        <a
+          id="nextDashboardLink"
+          href="../home-dashboard/HomeDashboard.html"
+          hidden
+          >Continue</a
+        >
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var avatarTrigger = document.getElementById("avatarTrigger");
+        var editBtn = document.getElementById("editAvatarBtn");
+        var uploadTextBtn = document.getElementById("uploadPhotoTextBtn");
+        var removeBtn = document.getElementById("removeAvatarBtn");
+        var fileInput = document.getElementById("avatarFileInput");
+        var preview = document.getElementById("avatarPreview");
+        var placeholderIcon = document.getElementById("avatarPlaceholderIcon");
+
+        function openPhotoPicker() {
+          fileInput.click();
+        }
+        avatarTrigger.addEventListener("click", openPhotoPicker);
+        editBtn.addEventListener("click", openPhotoPicker);
+        uploadTextBtn.addEventListener("click", openPhotoPicker);
+
+        fileInput.addEventListener("change", function () {
+          var file = fileInput.files && fileInput.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (e) {
+            if (e.target && e.target.result) {
+              preview.src = e.target.result;
+              preview.hidden = false;
+              placeholderIcon.hidden = true;
+              uploadTextBtn.textContent = "Change Photo";
+              removeBtn.hidden = false;
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+
+        removeBtn.addEventListener("click", function () {
+          fileInput.value = "";
+          preview.src =
+            "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+          preview.hidden = true;
+          placeholderIcon.hidden = false;
+          uploadTextBtn.textContent = "Upload Photo";
+          removeBtn.hidden = true;
+        });
+
+        var nameInput = document.getElementById("nameInput");
+        var nameError = document.getElementById("nameError");
+        var nameValidBadge = document.getElementById("nameValidBadge");
+        var emailInput = document.getElementById("emailInput");
+        var emailError = document.getElementById("emailError");
+        var emailValidBadge = document.getElementById("emailValidBadge");
+        var upiInput = document.getElementById("upiHandleInput");
+        var upiStatus = document.getElementById("upiStatus");
+        var upiBox = document.getElementById("upiBox");
+        var upiSuggestions = document.getElementById("upiSuggestions");
+        var completeBtn = document.getElementById("completeSetupBtn");
+        var setupSpinner = document.getElementById("setupSpinner");
+        var setupBtnText = document.getElementById("setupBtnText");
+        var setupFeedback = document.getElementById("setupFeedback");
+        var nextDashboardLink = document.getElementById("nextDashboardLink");
+
+        var baseInputClass =
+          "w-full h-11 bg-surface-container-low border rounded-lg px-gutter-md font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:ring-1 focus:outline-none transition-colors duration-state-change ";
+        var takenHandles = [
+          "arjun",
+          "admin",
+          "nexpay",
+          "support",
+          "priya",
+          "rohan",
+          "pay",
+          "user",
+          "test",
+        ];
+        var checkTimer;
+        var upiState = "idle";
+        var isSubmitting = false;
+
+        function isNameValid(val) {
+          return /^[a-zA-Z][a-zA-Z\s.'-]{1,50}$/.test(val.trim());
+        }
+        function isEmailValid(val) {
+          return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val.trim());
+        }
+
+        function syncCompleteButton() {
+          var ready =
+            isNameValid(nameInput.value) &&
+            isEmailValid(emailInput.value) &&
+            upiState === "available" &&
+            !isSubmitting;
+          completeBtn.disabled = !ready;
+          completeBtn.className = ready
+            ? "w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary py-gutter-lg rounded-full font-label text-title-md hover:bg-secondary cursor-pointer transition-colors duration-state-change"
+            : "w-full inline-flex items-center justify-center gap-gutter-sm bg-surface-container-high border border-outline text-on-surface-variant py-gutter-lg rounded-full font-label text-title-md cursor-not-allowed transition-colors duration-state-change";
+        }
+
+        function validateName(showError) {
+          var val = nameInput.value;
+          if (!val.trim()) {
+            nameInput.className =
+              baseInputClass +
+              "border-outline focus:border-primary focus:ring-primary";
+            nameError.hidden = true;
+            nameValidBadge.hidden = true;
+          } else if (isNameValid(val)) {
+            nameInput.className =
+              baseInputClass +
+              "border-success focus:border-success focus:ring-success";
+            nameError.hidden = true;
+            nameValidBadge.hidden = false;
+          } else {
+            nameInput.className =
+              baseInputClass +
+              (showError
+                ? "border-error focus:border-error focus:ring-error"
+                : "border-outline focus:border-primary focus:ring-primary");
+            nameError.hidden = !showError;
+            nameValidBadge.hidden = true;
+          }
+          syncCompleteButton();
+        }
+
+        function validateEmail(showError) {
+          var val = emailInput.value;
+          if (!val.trim()) {
+            emailInput.className =
+              baseInputClass +
+              "border-outline focus:border-primary focus:ring-primary";
+            emailError.hidden = true;
+            emailValidBadge.hidden = true;
+          } else if (isEmailValid(val)) {
+            emailInput.className =
+              baseInputClass +
+              "border-success focus:border-success focus:ring-success";
+            emailError.hidden = true;
+            emailValidBadge.hidden = false;
+          } else {
+            emailInput.className =
+              baseInputClass +
+              (showError
+                ? "border-error focus:border-error focus:ring-error"
+                : "border-outline focus:border-primary focus:ring-primary");
+            emailError.hidden = !showError;
+            emailValidBadge.hidden = true;
+          }
+          syncCompleteButton();
+        }
+
+        function setUpiVisual(text, statusClass, borderClass) {
+          upiStatus.textContent = text;
+          upiStatus.className = "font-label text-label-sm " + statusClass;
+          upiBox.className =
+            "flex items-center gap-gutter-sm bg-surface-container-low border " +
+            borderClass +
+            " rounded-lg pl-gutter-md pr-gutter-xs h-11 focus-within:border-primary transition-colors duration-state-change";
+        }
+
+        function renderSuggestions(base) {
+          var clean = base.replace(/[^a-z0-9]/g, "") || "nexpay";
+          var candidates = [clean + ".pay", clean + "24", clean + "_upi"];
+          upiSuggestions.innerHTML =
+            '<span class="font-label text-label-sm text-on-surface-variant">Try:</span>';
+          candidates.forEach(function (handle) {
+            var chip = document.createElement("button");
+            chip.type = "button";
+            chip.className =
+              "px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-primary/35 font-mono text-mono-sm text-primary hover:bg-primary-container transition-colors duration-state-change";
+            chip.textContent = handle + "@nexpay";
+            chip.addEventListener("click", function () {
+              upiInput.value = handle;
+              checkUpiHandle();
+            });
+            upiSuggestions.appendChild(chip);
+          });
+          upiSuggestions.hidden = false;
+        }
+
+        function checkUpiHandle() {
+          clearTimeout(checkTimer);
+          var raw = upiInput.value.trim().toLowerCase();
+          upiSuggestions.hidden = true;
+          if (!raw) {
+            upiState = "idle";
+            setUpiVisual(
+              "Unique handle",
+              "text-on-surface-variant",
+              "border-outline",
+            );
+            syncCompleteButton();
+            return;
+          }
+          if (raw.length < 3) {
+            upiState = "invalid";
+            setUpiVisual(
+              "Min 3 chars",
+              "text-on-surface-variant",
+              "border-outline",
+            );
+            syncCompleteButton();
+            return;
+          }
+          if (!/^[a-z0-9._]+$/.test(raw)) {
+            upiState = "invalid";
+            setUpiVisual("Invalid chars", "text-error", "border-error");
+            syncCompleteButton();
+            return;
+          }
+          upiState = "checking";
+          setUpiVisual("Checking...", "text-primary", "border-outline");
+          syncCompleteButton();
+          checkTimer = setTimeout(function () {
+            if (takenHandles.indexOf(raw) !== -1) {
+              upiState = "invalid";
+              setUpiVisual("Already Taken", "text-error", "border-error");
+              renderSuggestions(raw);
+            } else {
+              upiState = "available";
+              setUpiVisual("Available", "text-success", "border-success");
+            }
+            syncCompleteButton();
+          }, 280);
+        }
+
+        nameInput.addEventListener("input", function () {
+          validateName(false);
+        });
+        nameInput.addEventListener("blur", function () {
+          validateName(true);
+        });
+        emailInput.addEventListener("input", function () {
+          validateEmail(false);
+        });
+        emailInput.addEventListener("blur", function () {
+          validateEmail(true);
+        });
+        upiInput.addEventListener("input", checkUpiHandle);
+
+        completeBtn.addEventListener("click", function () {
+          if (isSubmitting || completeBtn.disabled) return;
+          isSubmitting = true;
+          syncCompleteButton();
+          setupSpinner.hidden = false;
+          setupBtnText.textContent = "Setting up...";
+          setupFeedback.hidden = true;
+
+          setTimeout(function () {
+            var handle = upiInput.value.trim().toLowerCase();
+            var fullUpiId = handle ? handle + "@nexpay" : "arjun.mehta@nexpay";
+            try {
+              localStorage.setItem("nexpay_upi_id", fullUpiId);
+            } catch (e) {}
+
+            setupSpinner.hidden = true;
+            setupBtnText.textContent = "Profile Ready";
+            setupFeedback.textContent =
+              "Account created! Opening your NexPay dashboard...";
+            setupFeedback.className =
+              "font-body text-body-sm text-success text-center";
+            setupFeedback.hidden = false;
+
+            setTimeout(function () {
+              nextDashboardLink.setAttribute(
+                "href",
+                "../home-dashboard/HomeDashboard.html?upi=" +
+                  encodeURIComponent(fullUpiId),
+              );
+              nextDashboardLink.click();
+            }, 450);
+          }, 650);
+        });
+
+        syncCompleteButton();
+      })();
+    </script>
+
+    <script src="../../js/polish.js"></script>
+  </body>
+</html>

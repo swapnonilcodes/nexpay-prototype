@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NexPay — Welcome</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              surface: "#0B0D10",
+              "on-surface": "#FFFFFF",
+              "surface-container-low": "#15181D",
+              "surface-container": "#1C2027",
+              "surface-container-high": "#252A33",
+              "on-surface-variant": "#A5A9B1",
+              primary: "#D4AF37",
+              "on-primary": "#0B0D10",
+              "primary-container": "#241A00",
+              "on-primary-container": "#F2D98D",
+              secondary: "#F2D98D",
+              "on-secondary": "#0B0D10",
+              outline: "#343A46",
+              "outline-variant": "#232730",
+              success: "#35C98A",
+              "on-success": "#0B0D10",
+              "success-container": "#0F2E22",
+              "on-success-container": "#35C98A",
+              error: "#F05B64",
+              "on-error": "#0B0D10",
+              "error-container": "#331317",
+              "on-error-container": "#F05B64",
+              warning: "#F2C94C",
+              "on-warning": "#0B0D10",
+              "warning-container": "#2E250B",
+              "on-warning-container": "#F2D98D",
+            },
+            borderRadius: {
+              sm: "4px",
+              DEFAULT: "6px",
+              md: "8px",
+              lg: "10px",
+              xl: "12px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "12px",
+              "gutter-lg": "16px",
+              "gutter-xl": "24px",
+              section: "28px",
+              "page-margin": "16px",
+            },
+            fontFamily: {
+              display: ['"Inter"', "sans-serif"],
+              headline: ['"Inter"', "sans-serif"],
+              title: ['"Inter"', "sans-serif"],
+              body: ['"Inter"', "sans-serif"],
+              label: ['"Inter"', "sans-serif"],
+              mono: ['"JetBrains Mono"', "monospace"],
+            },
+            fontSize: {
+              "display-lg": [
+                "40px",
+                {
+                  lineHeight: "48px",
+                  letterSpacing: "-0.75px",
+                  fontWeight: "700",
+                },
+              ],
+              "display-lg-mobile": [
+                "32px",
+                {
+                  lineHeight: "38px",
+                  letterSpacing: "-0.5px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.4px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-md": [
+                "22px",
+                {
+                  lineHeight: "28px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-sm": [
+                "18px",
+                {
+                  lineHeight: "24px",
+                  letterSpacing: "-0.15px",
+                  fontWeight: "600",
+                },
+              ],
+              "title-lg": [
+                "16px",
+                { lineHeight: "22px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-md": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "body-lg": [
+                "15px",
+                { lineHeight: "22px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-md": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-sm": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "400",
+                },
+              ],
+              "label-lg": [
+                "14px",
+                {
+                  lineHeight: "18px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "600",
+                },
+              ],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.3px",
+                  fontWeight: "500",
+                },
+              ],
+              "mono-md": [
+                "13px",
+                { lineHeight: "18px", letterSpacing: "0px", fontWeight: "500" },
+              ],
+              "mono-sm": [
+                "11px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "120ms",
+              "surface-enter": "220ms",
+              "surface-exit": "150ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined,
+      .material-symbols-rounded,
+      .material-symbols-sharp,
+      .material-icons {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+      .card-stage {
+        perspective: 1200px;
+      }
+      .ambient-gold-glow {
+        background: radial-gradient(
+          circle at 50% 48%,
+          rgba(212, 175, 55, 0.24) 0%,
+          rgba(212, 175, 55, 0.08) 44%,
+          transparent 72%
+        );
+      }
+      .pay-card {
+        position: absolute;
+        width: 262px;
+        height: 162px;
+        border-radius: 16px;
+        transform-style: preserve-3d;
+        overflow: hidden;
+      }
+      .pay-card-back {
+        background: linear-gradient(
+          135deg,
+          #2c323f 0%,
+          #171a21 55%,
+          #111318 100%
+        );
+        border: 1px solid rgba(212, 175, 55, 0.36);
+        box-shadow:
+          0 20px 40px rgba(0, 0, 0, 0.7),
+          inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        animation: floatBack 6s ease-in-out infinite;
+      }
+      .pay-card-mid {
+        background: linear-gradient(
+          135deg,
+          #f7e4a6 0%,
+          #d4af37 48%,
+          #9b781c 100%
+        );
+        border: 1px solid rgba(255, 244, 204, 0.7);
+        box-shadow:
+          0 24px 44px rgba(0, 0, 0, 0.65),
+          0 0 26px rgba(212, 175, 55, 0.22),
+          inset 0 1px 0 rgba(255, 255, 255, 0.58);
+        animation: floatMid 5.4s ease-in-out infinite;
+      }
+      .pay-card-front {
+        background: linear-gradient(
+          140deg,
+          #242934 0%,
+          #13161c 52%,
+          #0c0e12 100%
+        );
+        border: 1px solid rgba(242, 217, 141, 0.62);
+        box-shadow:
+          0 30px 56px rgba(0, 0, 0, 0.85),
+          0 0 32px rgba(212, 175, 55, 0.18),
+          inset 0 1px 0 rgba(242, 217, 141, 0.4);
+        animation: floatFront 4.8s ease-in-out infinite;
+      }
+      .card-sheen {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          115deg,
+          transparent 22%,
+          rgba(242, 217, 141, 0.15) 45%,
+          rgba(255, 255, 255, 0.09) 50%,
+          transparent 68%
+        );
+        pointer-events: none;
+      }
+      .card-chip-gold {
+        background: linear-gradient(
+          135deg,
+          #f5df9a 0%,
+          #d4af37 60%,
+          #9e7c1e 100%
+        );
+        border: 1px solid rgba(255, 243, 196, 0.5);
+      }
+      .card-chip-dark {
+        background: linear-gradient(135deg, #2b303a 0%, #161920 100%);
+        border: 1px solid rgba(11, 13, 16, 0.4);
+      }
+      @keyframes floatBack {
+        0%,
+        100% {
+          transform: translate(-28px, -58px) rotateX(10deg) rotateY(-8deg)
+            rotateZ(-14deg) scale(0.88);
+        }
+        50% {
+          transform: translate(-28px, -65px) rotateX(10deg) rotateY(-8deg)
+            rotateZ(-12deg) scale(0.88);
+        }
+      }
+      @keyframes floatMid {
+        0%,
+        100% {
+          transform: translate(26px, -12px) rotateX(6deg) rotateY(8deg)
+            rotateZ(10deg) scale(0.94);
+        }
+        50% {
+          transform: translate(26px, -20px) rotateX(6deg) rotateY(8deg)
+            rotateZ(12deg) scale(0.94);
+        }
+      }
+      @keyframes floatFront {
+        0%,
+        100% {
+          transform: translate(-2px, 38px) rotateX(4deg) rotateY(-4deg)
+            rotateZ(-3deg);
+        }
+        50% {
+          transform: translate(-2px, 30px) rotateX(4deg) rotateY(-4deg)
+            rotateZ(-1.5deg);
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-surface text-on-surface font-body antialiased">
+    <div
+      class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface flex flex-col justify-between px-page-margin py-gutter-lg"
+      data-stitch-vh="min-h-[884px]===min-h-screen"
+    >
+      <!-- Top Brand Bar -->
+      <header
+        class="flex items-center justify-between py-gutter-sm border-b border-outline-variant"
+      >
+        <div class="flex items-center gap-gutter-sm">
+          <div
+            class="w-10 h-10 rounded-xl bg-primary-container border border-primary/50 flex items-center justify-center shrink-0"
+          >
+            <span
+              class="material-symbols-outlined text-primary text-[22px]"
+              style="font-variation-settings: &#39;FILL&#39; 1;"
+              >bolt</span
+            >
+          </div>
+          <span
+            class="font-headline text-headline-sm text-on-surface"
+            data-design-text-token="headline-sm"
+            >NexPay</span
+          >
+        </div>
+        <span
+          class="px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant font-mono text-mono-sm text-primary"
+          data-design-text-token="mono-sm"
+          >PROTOTYPE</span
+        >
+      </header>
+
+      <!-- Main Content -->
+      <main
+        class="flex-1 flex flex-col justify-evenly gap-gutter-lg py-gutter-md"
+      >
+        <!-- Top Visual: Three Real 3D Floating Payment Card Elements -->
+        <section
+          aria-label="Three Floating Payment Cards"
+          class="card-stage relative w-full h-[320px] flex items-center justify-center"
+        >
+          <div
+            class="ambient-gold-glow absolute inset-0 pointer-events-none"
+          ></div>
+
+          <!-- Card 3 (Back: Gunmetal Charcoal) -->
+          <div
+            class="pay-card pay-card-back p-gutter-lg flex flex-col justify-between"
+          >
+            <div class="card-sheen"></div>
+            <div class="flex items-center justify-between">
+              <div class="w-8 h-6 rounded-sm card-chip-gold"></div>
+              <span
+                class="material-symbols-outlined text-primary text-[18px] rotate-90"
+                >wifi</span
+              >
+            </div>
+            <div class="flex items-center justify-end">
+              <span
+                class="w-6 h-4 rounded-sm bg-primary/20 border border-primary/40"
+              ></span>
+            </div>
+          </div>
+
+          <!-- Card 2 (Middle: Brushed Champagne Gold) -->
+          <div
+            class="pay-card pay-card-mid p-gutter-lg flex flex-col justify-between"
+          >
+            <div class="card-sheen"></div>
+            <div class="flex items-center justify-between">
+              <div class="w-8 h-6 rounded-sm card-chip-dark"></div>
+              <span
+                class="material-symbols-outlined text-on-primary text-[18px] rotate-90"
+                >wifi</span
+              >
+            </div>
+            <div class="flex items-center justify-end">
+              <span
+                class="w-6 h-4 rounded-sm bg-on-primary/20 border border-on-primary/30"
+              ></span>
+            </div>
+          </div>
+
+          <!-- Card 1 (Front Hero: Midnight Obsidian & Gold) -->
+          <div
+            class="pay-card pay-card-front p-gutter-lg flex flex-col justify-between"
+          >
+            <div class="card-sheen"></div>
+            <div class="flex items-center justify-between">
+              <div class="w-9 h-6 rounded-sm card-chip-gold"></div>
+              <span
+                class="material-symbols-outlined text-secondary text-[20px] rotate-90"
+                >wifi</span
+              >
+            </div>
+            <div class="flex items-center justify-between">
+              <span
+                class="w-9 h-1 rounded-full bg-primary/50 self-center"
+              ></span>
+              <div
+                class="w-7 h-7 rounded-lg bg-primary-container/80 border border-primary/40 flex items-center justify-center"
+              >
+                <span
+                  class="material-symbols-outlined text-primary text-[16px]"
+                  style="font-variation-settings: &#39;FILL&#39; 1;"
+                  >bolt</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Hero Headline, Supporting Text & Action Buttons -->
+        <section class="flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm">
+            <h1
+              class="font-display text-display-lg text-on-surface text-balance"
+              data-design-text-token="display-lg"
+            >
+              Money moves.<br /><span class="text-primary">Life moves.</span>
+            </h1>
+            <p
+              class="font-body text-body-lg text-on-surface-variant text-pretty"
+              data-design-text-token="body-lg"
+            >
+              A smarter, simpler way to manage your money.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <a
+              href="../login-card/LoginCard.html"
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              class="w-full text-center bg-primary text-on-primary py-gutter-lg rounded-full font-label text-title-md hover:bg-secondary transition-colors duration-state-change"
+            >
+              <span data-design-text-token="title-md">Get Started</span>
+            </a>
+            <a
+              href="../login-card/LoginCard.html"
+              data-component-id="button-secondary"
+              data-component-type="button"
+              data-component-variant="secondary"
+              class="w-full text-center bg-surface-container/60 border border-primary/45 text-on-surface py-gutter-lg rounded-full font-label text-title-md hover:bg-primary-container transition-colors duration-state-change"
+            >
+              <span data-design-text-token="title-md">Log In</span>
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <!-- Subtle Legal Footer -->
+      <footer class="pt-gutter-sm pb-gutter-xs">
+        <p
+          class="font-body text-body-sm text-on-surface-variant text-center"
+          data-design-text-token="body-sm"
+        >
+          By continuing, you agree to our Terms &amp; Privacy Policy.
+        </p>
+      </footer>
+    </div>
+
+    <script src="../../js/polish.js"></script>
+  </body>
+</html>

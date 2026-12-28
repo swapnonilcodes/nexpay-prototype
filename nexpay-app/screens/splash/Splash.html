@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NexPay — Splash</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              surface: "#0B0D10",
+              "on-surface": "#FFFFFF",
+              "surface-container-low": "#15181D",
+              "surface-container": "#1C2027",
+              "surface-container-high": "#252A33",
+              "on-surface-variant": "#A5A9B1",
+              primary: "#D4AF37",
+              "on-primary": "#0B0D10",
+              "primary-container": "#241A00",
+              "on-primary-container": "#F2D98D",
+              secondary: "#F2D98D",
+              "on-secondary": "#0B0D10",
+              outline: "#343A46",
+              "outline-variant": "#232730",
+              success: "#35C98A",
+              "on-success": "#0B0D10",
+              "success-container": "#0F2E22",
+              "on-success-container": "#35C98A",
+              error: "#F05B64",
+              "on-error": "#0B0D10",
+              "error-container": "#331317",
+              "on-error-container": "#F05B64",
+              warning: "#F2C94C",
+              "on-warning": "#0B0D10",
+              "warning-container": "#2E250B",
+              "on-warning-container": "#F2D98D",
+            },
+            borderRadius: {
+              sm: "4px",
+              DEFAULT: "6px",
+              md: "8px",
+              lg: "10px",
+              xl: "12px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "12px",
+              "gutter-lg": "16px",
+              "gutter-xl": "24px",
+              section: "28px",
+              "page-margin": "16px",
+            },
+            fontFamily: {
+              display: ['"Inter"', "sans-serif"],
+              headline: ['"Inter"', "sans-serif"],
+              title: ['"Inter"', "sans-serif"],
+              body: ['"Inter"', "sans-serif"],
+              label: ['"Inter"', "sans-serif"],
+              mono: ['"JetBrains Mono"', "monospace"],
+            },
+            fontSize: {
+              "display-lg": [
+                "40px",
+                {
+                  lineHeight: "48px",
+                  letterSpacing: "-0.75px",
+                  fontWeight: "700",
+                },
+              ],
+              "display-lg-mobile": [
+                "32px",
+                {
+                  lineHeight: "38px",
+                  letterSpacing: "-0.5px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.4px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-md": [
+                "22px",
+                {
+                  lineHeight: "28px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-sm": [
+                "18px",
+                {
+                  lineHeight: "24px",
+                  letterSpacing: "-0.15px",
+                  fontWeight: "600",
+                },
+              ],
+              "title-lg": [
+                "16px",
+                { lineHeight: "22px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-md": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "body-lg": [
+                "15px",
+                { lineHeight: "22px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-md": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-sm": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "400",
+                },
+              ],
+              "label-lg": [
+                "14px",
+                {
+                  lineHeight: "18px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "600",
+                },
+              ],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.3px",
+                  fontWeight: "500",
+                },
+              ],
+              "mono-md": [
+                "13px",
+                { lineHeight: "18px", letterSpacing: "0px", fontWeight: "500" },
+              ],
+              "mono-sm": [
+                "11px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "120ms",
+              "surface-enter": "220ms",
+              "surface-exit": "150ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined,
+      .material-symbols-rounded,
+      .material-symbols-sharp,
+      .material-icons {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+      @keyframes goldRing {
+        0% {
+          transform: scale(0.92);
+          opacity: 0.35;
+        }
+        50% {
+          transform: scale(1.06);
+          opacity: 0.85;
+        }
+        100% {
+          transform: scale(0.92);
+          opacity: 0.35;
+        }
+      }
+      @keyframes floatSlow {
+        0%,
+        100% {
+          transform: translate3d(0, 0px, 0) rotate(-4deg);
+          opacity: 0.72;
+        }
+        50% {
+          transform: translate3d(4px, -16px, 0) rotate(5deg);
+          opacity: 1;
+        }
+      }
+      @keyframes floatAlt {
+        0%,
+        100% {
+          transform: translate3d(0, 0px, 0) rotate(5deg);
+          opacity: 0.7;
+        }
+        50% {
+          transform: translate3d(-4px, 14px, 0) rotate(-4deg);
+          opacity: 0.98;
+        }
+      }
+      .scene-3d {
+        perspective: 720px;
+        transform-style: preserve-3d;
+      }
+      @keyframes orbit3dA {
+        0% {
+          transform: rotateX(68deg) rotateY(-16deg) rotateZ(0deg) scale(0.92);
+          opacity: 0.75;
+        }
+        50% {
+          transform: rotateX(68deg) rotateY(-16deg) rotateZ(180deg) scale(1.04);
+          opacity: 0.45;
+        }
+        100% {
+          transform: rotateX(68deg) rotateY(-16deg) rotateZ(360deg) scale(0.92);
+          opacity: 0.75;
+        }
+      }
+      @keyframes orbit3dB {
+        0% {
+          transform: rotateX(64deg) rotateY(18deg) rotateZ(360deg) scale(0.96);
+          opacity: 0.55;
+        }
+        50% {
+          transform: rotateX(64deg) rotateY(18deg) rotateZ(180deg) scale(1.08);
+          opacity: 0.25;
+        }
+        100% {
+          transform: rotateX(64deg) rotateY(18deg) rotateZ(0deg) scale(0.96);
+          opacity: 0.55;
+        }
+      }
+      @keyframes orbit3dC {
+        0% {
+          transform: rotateX(72deg) rotateY(0deg) scale(0.86);
+          opacity: 0.7;
+        }
+        75% {
+          transform: rotateX(72deg) rotateY(0deg) scale(1.26);
+          opacity: 0.15;
+        }
+        100% {
+          transform: rotateX(72deg) rotateY(0deg) scale(1.36);
+          opacity: 0;
+        }
+      }
+      @keyframes logoFloat3d {
+        0%,
+        100% {
+          transform: translateY(0px) rotateX(6deg) rotateY(-6deg);
+        }
+        50% {
+          transform: translateY(-5px) rotateX(-4deg) rotateY(6deg);
+        }
+      }
+      .wave-3d-1 {
+        animation: orbit3dA 6s linear infinite;
+        box-shadow:
+          0 8px 24px rgba(212, 175, 55, 0.22),
+          inset 0 2px 6px rgba(242, 217, 141, 0.35);
+      }
+      .wave-3d-2 {
+        animation: orbit3dB 8s linear infinite;
+        box-shadow:
+          0 10px 28px rgba(212, 175, 55, 0.16),
+          inset 0 1px 4px rgba(242, 217, 141, 0.25);
+      }
+      .wave-3d-3 {
+        animation: orbit3dC 3.4s ease-out infinite;
+        box-shadow: 0 6px 20px rgba(212, 175, 55, 0.18);
+      }
+      .emblem-3d {
+        animation: logoFloat3d 5s ease-in-out infinite;
+        background: linear-gradient(
+          145deg,
+          #2e2408 0%,
+          #171204 55%,
+          #0b0d10 100%
+        );
+        box-shadow:
+          0 18px 36px rgba(0, 0, 0, 0.75),
+          0 4px 12px rgba(212, 175, 55, 0.25),
+          inset 0 2px 3px rgba(242, 217, 141, 0.45),
+          inset 0 -3px 6px rgba(0, 0, 0, 0.65);
+      }
+      .doodle-3d {
+        box-shadow:
+          0 10px 20px rgba(0, 0, 0, 0.65),
+          inset 0 1px 2px rgba(255, 255, 255, 0.16);
+      }
+      .animate-float-slow {
+        animation: floatSlow 3.4s ease-in-out infinite;
+      }
+      .animate-float-alt {
+        animation: floatAlt 3.8s ease-in-out infinite;
+      }
+      .float-delay-1 {
+        animation-delay: 0s;
+      }
+      .float-delay-2 {
+        animation-delay: 0.7s;
+      }
+      .float-delay-3 {
+        animation-delay: 1.4s;
+      }
+    </style>
+  </head>
+  <body class="bg-surface text-on-surface font-body antialiased">
+    <div
+      class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface flex flex-col justify-between items-center px-page-margin pt-gutter-lg pb-gutter-xl text-center relative overflow-hidden"
+      data-stitch-vh="min-h-[884px]===min-h-screen"
+    >
+      <!-- Top Context Pill -->
+      <header class="pt-gutter-sm relative z-10">
+        <span
+          class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant font-mono text-mono-sm text-primary uppercase tracking-wider"
+          data-design-text-token="mono-sm"
+          >UPI-Ready • India</span
+        >
+      </header>
+
+      <!-- Center Brand Focal Point & Wordmark -->
+      <main
+        class="flex-1 flex flex-col items-center justify-center gap-gutter-xl relative z-10 w-full"
+      >
+        <!-- Cohesive 3D Orbital Constellation -->
+        <div
+          class="scene-3d relative flex items-center justify-center w-72 h-64"
+        >
+          <div
+            aria-hidden="true"
+            class="wave-3d-1 absolute w-52 h-52 rounded-full border-2 border-primary/55"
+          ></div>
+          <div
+            aria-hidden="true"
+            class="wave-3d-2 absolute w-60 h-60 rounded-full border border-secondary/40"
+          ></div>
+          <div
+            aria-hidden="true"
+            class="wave-3d-3 absolute w-40 h-40 rounded-full border border-primary/50"
+          ></div>
+
+          <!-- Four Balanced Orbital Badges -->
+          <div
+            aria-hidden="true"
+            class="animate-float-slow float-delay-1 doodle-3d absolute top-3 left-4 w-10 h-10 rounded-xl bg-surface-container border border-primary/35 flex items-center justify-center"
+          >
+            <span class="material-symbols-outlined text-primary text-[20px]"
+              >verified_user</span
+            >
+          </div>
+          <div
+            aria-hidden="true"
+            class="animate-float-alt float-delay-2 doodle-3d absolute top-3 right-4 w-10 h-10 rounded-xl bg-surface-container border border-primary/35 flex items-center justify-center"
+          >
+            <span class="material-symbols-outlined text-secondary text-[20px]"
+              >qr_code_scanner</span
+            >
+          </div>
+          <div
+            aria-hidden="true"
+            class="animate-float-alt float-delay-3 doodle-3d absolute bottom-3 left-4 w-10 h-10 rounded-xl bg-surface-container border border-primary/35 flex items-center justify-center"
+          >
+            <span class="material-symbols-outlined text-primary text-[20px]"
+              >currency_rupee</span
+            >
+          </div>
+          <div
+            aria-hidden="true"
+            class="animate-float-slow float-delay-2 doodle-3d absolute bottom-3 right-4 w-10 h-10 rounded-xl bg-surface-container border border-primary/35 flex items-center justify-center"
+          >
+            <span class="material-symbols-outlined text-secondary text-[20px]"
+              >contactless</span
+            >
+          </div>
+
+          <!-- Central Lightning-Bolt Emblem -->
+          <div
+            class="emblem-3d relative z-10 w-24 h-24 rounded-xl border border-primary flex items-center justify-center"
+          >
+            <span
+              class="material-symbols-outlined text-primary text-[50px]"
+              style="font-variation-settings: &#39;FILL&#39; 1;"
+              >bolt</span
+            >
+          </div>
+        </div>
+
+        <!-- Brand Wordmark & Tagline -->
+        <div class="flex flex-col items-center gap-gutter-sm">
+          <h1
+            class="font-display text-display-lg text-on-surface tracking-tight"
+            data-design-text-token="display-lg"
+          >
+            NexPay
+          </h1>
+          <p
+            class="font-body text-body-lg text-secondary"
+            data-design-text-token="body-lg"
+          >
+            Pay Beyond Limits.
+          </p>
+        </div>
+      </main>
+
+      <!-- Bottom Action -->
+      <footer
+        class="w-full flex flex-col items-center gap-gutter-md pb-gutter-xs relative z-10"
+      >
+        <a
+          href="../welcome/Welcome.html"
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          class="w-full text-center bg-primary text-on-primary py-gutter-lg rounded-full font-label text-title-md hover:bg-secondary transition-colors duration-state-change"
+        >
+          <span data-design-text-token="title-md">Continue</span>
+        </a>
+        <span
+          class="font-body text-body-sm text-on-surface-variant"
+          data-design-text-token="body-sm"
+          >Secure Payments • Made for India</span
+        >
+      </footer>
+    </div>
+
+    <script src="../../js/polish.js"></script>
+  </body>
+</html>

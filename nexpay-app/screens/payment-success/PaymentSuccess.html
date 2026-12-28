@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NexPay — Payment Successful</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              surface: "#0B0D10",
+              "on-surface": "#FFFFFF",
+              "surface-container-low": "#15181D",
+              "surface-container": "#1C2027",
+              "surface-container-high": "#252A33",
+              "on-surface-variant": "#A5A9B1",
+              primary: "#D4AF37",
+              "on-primary": "#0B0D10",
+              "primary-container": "#241A00",
+              "on-primary-container": "#F2D98D",
+              secondary: "#F2D98D",
+              "on-secondary": "#0B0D10",
+              outline: "#343A46",
+              "outline-variant": "#232730",
+              success: "#35C98A",
+              "on-success": "#0B0D10",
+              "success-container": "#0F2E22",
+              "on-success-container": "#35C98A",
+              error: "#F05B64",
+              "on-error": "#0B0D10",
+              "error-container": "#331317",
+              "on-error-container": "#F05B64",
+              warning: "#F2C94C",
+              "on-warning": "#0B0D10",
+              "warning-container": "#2E250B",
+              "on-warning-container": "#F2D98D",
+            },
+            borderRadius: {
+              sm: "4px",
+              DEFAULT: "6px",
+              md: "8px",
+              lg: "10px",
+              xl: "12px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "12px",
+              "gutter-lg": "16px",
+              "gutter-xl": "24px",
+              section: "28px",
+              "page-margin": "16px",
+            },
+            fontFamily: {
+              display: ['"Inter"', "sans-serif"],
+              headline: ['"Inter"', "sans-serif"],
+              title: ['"Inter"', "sans-serif"],
+              body: ['"Inter"', "sans-serif"],
+              label: ['"Inter"', "sans-serif"],
+              mono: ['"JetBrains Mono"', "monospace"],
+            },
+            fontSize: {
+              "display-lg": [
+                "40px",
+                {
+                  lineHeight: "48px",
+                  letterSpacing: "-0.75px",
+                  fontWeight: "700",
+                },
+              ],
+              "display-lg-mobile": [
+                "32px",
+                {
+                  lineHeight: "38px",
+                  letterSpacing: "-0.5px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.4px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-md": [
+                "22px",
+                {
+                  lineHeight: "28px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-sm": [
+                "18px",
+                {
+                  lineHeight: "24px",
+                  letterSpacing: "-0.15px",
+                  fontWeight: "600",
+                },
+              ],
+              "title-lg": [
+                "16px",
+                { lineHeight: "22px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-md": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "body-lg": [
+                "15px",
+                { lineHeight: "22px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-md": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-sm": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "400",
+                },
+              ],
+              "label-lg": [
+                "14px",
+                {
+                  lineHeight: "18px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "600",
+                },
+              ],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.3px",
+                  fontWeight: "500",
+                },
+              ],
+              "mono-md": [
+                "13px",
+                { lineHeight: "18px", letterSpacing: "0px", fontWeight: "500" },
+              ],
+              "mono-sm": [
+                "11px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "120ms",
+              "surface-enter": "220ms",
+              "surface-exit": "150ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined,
+      .material-symbols-rounded,
+      .material-symbols-sharp,
+      .material-icons {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body class="bg-surface text-on-surface font-body antialiased">
+    <div
+      class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface flex flex-col justify-between px-page-margin py-gutter-xl"
+      data-stitch-vh="min-h-[884px]===min-h-screen"
+    >
+      <div class="flex items-center justify-center pt-gutter-sm">
+        <span
+          class="font-label text-label-md text-primary uppercase tracking-wider"
+          >NexPay Receipt</span
+        >
+      </div>
+
+      <!-- Success Hero & Details -->
+      <main
+        class="flex-1 flex flex-col items-center justify-center gap-gutter-xl text-center"
+      >
+        <div class="flex flex-col items-center gap-gutter-md">
+          <div
+            class="w-20 h-20 rounded-full bg-success-container border border-success/50 flex items-center justify-center"
+          >
+            <span
+              class="material-symbols-outlined text-success text-[44px]"
+              style="font-variation-settings: &#39;FILL&#39; 1;"
+              >check_circle</span
+            >
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-success uppercase"
+              >Payment Successful</span
+            >
+            <h1
+              id="sucAmt"
+              class="font-display text-display-lg-mobile text-on-surface tabular-nums"
+            >
+              ₹2,500.00
+            </h1>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Paid to
+              <strong id="sucName" class="text-on-surface">Priya Sharma</strong>
+            </p>
+            <span
+              id="sucUpi"
+              class="font-mono text-mono-sm text-on-surface-variant"
+              >priya.sharma@okhdfcbank</span
+            >
+          </div>
+        </div>
+
+        <!-- Receipt Card -->
+        <section
+          class="w-full bg-surface-container border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md text-left"
+        >
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-sm text-on-surface-variant"
+              >Date &amp; Time</span
+            >
+            <span class="font-body text-body-sm text-on-surface tabular-nums"
+              >13 Dec 2026, 06:32 AM</span
+            >
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-sm text-on-surface-variant"
+              >UTR Reference</span
+            >
+            <span class="font-mono text-mono-sm text-on-surface tabular-nums"
+              >434902184715</span
+            >
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-sm text-on-surface-variant"
+              >Debited From</span
+            >
+            <span id="sucBank" class="font-body text-body-sm text-on-surface"
+              >HDFC Bank •• 4821</span
+            >
+          </div>
+          <div id="sucNoteRow" hidden class="flex items-center justify-between">
+            <span class="font-body text-body-sm text-on-surface-variant"
+              >Note</span
+            >
+            <span
+              id="sucNote"
+              class="font-body text-body-sm text-on-surface"
+            ></span>
+          </div>
+          <div
+            class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant"
+          >
+            <span class="font-body text-body-sm text-on-surface-variant"
+              >Cashback Earned</span
+            >
+            <span class="font-label text-label-md text-primary tabular-nums"
+              >+₹15 Gold Reward</span
+            >
+          </div>
+        </section>
+      </main>
+
+      <!-- Actions -->
+      <footer class="flex flex-col gap-gutter-md pb-gutter-sm">
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <button
+            id="shareBtn"
+            type="button"
+            class="py-gutter-md rounded-DEFAULT bg-surface-container border border-outline text-on-surface font-label text-label-md flex items-center justify-center gap-gutter-xs hover:bg-surface-container-high"
+          >
+            <span class="material-symbols-outlined text-[18px]">share</span>
+            <span id="shareText">Share Receipt</span>
+          </button>
+          <a
+            href="../transaction-history/TransactionHistory.html"
+            class="py-gutter-md rounded-DEFAULT bg-surface-container border border-outline text-on-surface font-label text-label-md flex items-center justify-center gap-gutter-xs hover:bg-surface-container-high"
+          >
+            <span class="material-symbols-outlined text-[18px]"
+              >receipt_long</span
+            >
+            <span>View History</span>
+          </a>
+        </div>
+        <a
+          href="../home-dashboard/HomeDashboard.html"
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          class="w-full text-center bg-primary text-on-primary py-gutter-lg rounded-full font-label text-label-lg hover:bg-secondary transition-colors duration-state-change"
+        >
+          <span data-design-text-token="label-lg">Done</span>
+        </a>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var name = params.get("name") || "Priya Sharma";
+        var upi = params.get("upi") || "priya.sharma@okhdfcbank";
+        var amount = Number(params.get("amount") || 2500);
+        var bank = params.get("bank") || "HDFC Bank •• 4821";
+        var note = params.get("note") || "";
+
+        document.getElementById("sucName").textContent = name;
+        document.getElementById("sucUpi").textContent = upi;
+        document.getElementById("sucBank").textContent = bank;
+        document.getElementById("sucAmt").textContent =
+          "₹" +
+          amount.toLocaleString("en-IN", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          });
+
+        if (note) {
+          document.getElementById("sucNote").textContent = note;
+          document.getElementById("sucNoteRow").hidden = false;
+        }
+
+        document
+          .getElementById("shareBtn")
+          .addEventListener("click", function () {
+            document.getElementById("shareText").textContent = "Receipt Copied";
+            setTimeout(function () {
+              document.getElementById("shareText").textContent =
+                "Share Receipt";
+            }, 1800);
+          });
+      })();
+    </script>
+
+    <script src="../../js/polish.js"></script>
+  </body>
+</html>

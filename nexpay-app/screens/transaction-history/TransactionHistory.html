@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NexPay — Transaction History</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              surface: "#0B0D10",
+              "on-surface": "#FFFFFF",
+              "surface-container-low": "#15181D",
+              "surface-container": "#1C2027",
+              "surface-container-high": "#252A33",
+              "on-surface-variant": "#A5A9B1",
+              primary: "#D4AF37",
+              "on-primary": "#0B0D10",
+              "primary-container": "#241A00",
+              "on-primary-container": "#F2D98D",
+              secondary: "#F2D98D",
+              "on-secondary": "#0B0D10",
+              outline: "#343A46",
+              "outline-variant": "#232730",
+              success: "#35C98A",
+              "on-success": "#0B0D10",
+              "success-container": "#0F2E22",
+              "on-success-container": "#35C98A",
+              error: "#F05B64",
+              "on-error": "#0B0D10",
+              "error-container": "#331317",
+              "on-error-container": "#F05B64",
+              warning: "#F2C94C",
+              "on-warning": "#0B0D10",
+              "warning-container": "#2E250B",
+              "on-warning-container": "#F2D98D",
+            },
+            borderRadius: {
+              sm: "4px",
+              DEFAULT: "6px",
+              md: "8px",
+              lg: "10px",
+              xl: "12px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "12px",
+              "gutter-lg": "16px",
+              "gutter-xl": "24px",
+              section: "28px",
+              "page-margin": "16px",
+            },
+            fontFamily: {
+              display: ['"Inter"', "sans-serif"],
+              headline: ['"Inter"', "sans-serif"],
+              title: ['"Inter"', "sans-serif"],
+              body: ['"Inter"', "sans-serif"],
+              label: ['"Inter"', "sans-serif"],
+              mono: ['"JetBrains Mono"', "monospace"],
+            },
+            fontSize: {
+              "display-lg": [
+                "40px",
+                {
+                  lineHeight: "48px",
+                  letterSpacing: "-0.75px",
+                  fontWeight: "700",
+                },
+              ],
+              "display-lg-mobile": [
+                "32px",
+                {
+                  lineHeight: "38px",
+                  letterSpacing: "-0.5px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.4px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-md": [
+                "22px",
+                {
+                  lineHeight: "28px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-sm": [
+                "18px",
+                {
+                  lineHeight: "24px",
+                  letterSpacing: "-0.15px",
+                  fontWeight: "600",
+                },
+              ],
+              "title-lg": [
+                "16px",
+                { lineHeight: "22px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-md": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "body-lg": [
+                "15px",
+                { lineHeight: "22px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-md": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-sm": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "400",
+                },
+              ],
+              "label-lg": [
+                "14px",
+                {
+                  lineHeight: "18px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "600",
+                },
+              ],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.3px",
+                  fontWeight: "500",
+                },
+              ],
+              "mono-md": [
+                "13px",
+                { lineHeight: "18px", letterSpacing: "0px", fontWeight: "500" },
+              ],
+              "mono-sm": [
+                "11px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "120ms",
+              "surface-enter": "220ms",
+              "surface-exit": "150ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined,
+      .material-symbols-rounded,
+      .material-symbols-sharp,
+      .material-icons {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body class="bg-surface text-on-surface font-body antialiased">
+    <div
+      class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface flex flex-col relative pb-[88px]"
+      data-stitch-vh="min-h-[884px]===min-h-screen"
+    >
+      <!-- Top Bar (Shared Shell Parity) -->
+      <header
+        class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md"
+      >
+        <div class="flex items-center gap-gutter-md">
+          <div
+            class="w-9 h-9 rounded-DEFAULT bg-primary-container border border-primary/40 flex items-center justify-center shrink-0"
+          >
+            <span
+              class="material-symbols-outlined text-primary text-[20px]"
+              style="font-variation-settings: &#39;FILL&#39; 1;"
+              >bolt</span
+            >
+          </div>
+          <div class="flex flex-col">
+            <h1
+              class="font-headline text-title-lg text-on-surface"
+              data-design-text-token="title-lg"
+            >
+              Transaction History
+            </h1>
+            <span
+              class="font-body text-body-sm text-on-surface-variant"
+              data-design-text-token="body-sm"
+              >All UPI &amp; bank activity</span
+            >
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a
+            href="../nexpay-shield/NexPayShield.html"
+            aria-label="NexPay Shield"
+            class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container border border-outline-variant text-success hover:bg-surface-container-high"
+          >
+            <span class="material-symbols-outlined text-[20px]"
+              >verified_user</span
+            >
+          </a>
+          <img
+            src="images/image_1.png"
+            alt="Arjun Mehta"
+            class="w-10 h-10 rounded-full object-cover border border-primary/50 shrink-0"
+          />
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main
+        class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg"
+      >
+        <!-- Search Bar -->
+        <div class="relative flex items-center">
+          <span
+            class="material-symbols-outlined text-on-surface-variant text-[20px] absolute left-3 pointer-events-none"
+            aria-hidden="true"
+            >search</span
+          >
+          <input
+            id="txSearch"
+            type="search"
+            placeholder="Search merchant, contact, or UTR"
+            class="w-full bg-surface-container-low border border-outline rounded-DEFAULT pl-10 pr-gutter-lg py-gutter-md font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+          />
+        </div>
+
+        <!-- Filter Chips -->
+        <div
+          class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs"
+          role="tablist"
+          aria-label="Transaction status filter"
+        >
+          <button
+            type="button"
+            data-filter="all"
+            class="filter-chip px-gutter-lg py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md shrink-0"
+          >
+            All
+          </button>
+          <button
+            type="button"
+            data-filter="sent"
+            class="filter-chip px-gutter-lg py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-md shrink-0"
+          >
+            Sent
+          </button>
+          <button
+            type="button"
+            data-filter="received"
+            class="filter-chip px-gutter-lg py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-md shrink-0"
+          >
+            Received
+          </button>
+          <button
+            type="button"
+            data-filter="pending"
+            class="filter-chip px-gutter-lg py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-md shrink-0"
+          >
+            Pending
+          </button>
+          <button
+            type="button"
+            data-filter="failed"
+            class="filter-chip px-gutter-lg py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-md shrink-0"
+          >
+            Failed
+          </button>
+        </div>
+
+        <!-- Transaction List -->
+        <ul
+          id="txList"
+          class="bg-surface-container border border-outline-variant rounded-lg divide-y divide-outline-variant"
+        >
+          <li
+            data-type="sent"
+            data-title="Blue Tokai Coffee"
+            data-upi="bluetokai@icici"
+            data-amt="-₹340.00"
+            data-date="12 Dec 2026, 10:14 AM"
+            data-utr="434819204110"
+            data-status="Completed"
+            class="tx-row"
+          >
+            <button
+              type="button"
+              class="w-full flex items-center justify-between gap-gutter-md p-gutter-lg text-left hover:bg-surface-container-high transition-colors duration-state-change"
+            >
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <div
+                  class="w-10 h-10 rounded-full bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0"
+                >
+                  <span
+                    class="material-symbols-outlined text-primary text-[20px]"
+                    >local_cafe</span
+                  >
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span
+                    class="font-title text-title-md text-on-surface truncate"
+                    >Blue Tokai Coffee</span
+                  >
+                  <span
+                    class="font-body text-body-sm text-on-surface-variant tabular-nums"
+                    >12 Dec, 10:14 AM</span
+                  >
+                </div>
+              </div>
+              <span
+                class="font-title text-title-md text-on-surface tabular-nums shrink-0"
+                >-₹340.00</span
+              >
+            </button>
+          </li>
+
+          <li
+            data-type="received"
+            data-title="Rohan Kapoor"
+            data-upi="rohan.k@nexpay"
+            data-amt="+₹4,500.00"
+            data-date="11 Dec 2026, 07:45 PM"
+            data-utr="434790128834"
+            data-status="Completed"
+            class="tx-row"
+          >
+            <button
+              type="button"
+              class="w-full flex items-center justify-between gap-gutter-md p-gutter-lg text-left hover:bg-surface-container-high transition-colors duration-state-change"
+            >
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <div
+                  class="w-10 h-10 rounded-full bg-success-container flex items-center justify-center shrink-0"
+                >
+                  <span
+                    class="material-symbols-outlined text-success text-[20px]"
+                    >south_west</span
+                  >
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span
+                    class="font-title text-title-md text-on-surface truncate"
+                    >Rohan Kapoor</span
+                  >
+                  <span
+                    class="font-body text-body-sm text-on-surface-variant tabular-nums"
+                    >11 Dec, 07:45 PM</span
+                  >
+                </div>
+              </div>
+              <span
+                class="font-title text-title-md text-success tabular-nums shrink-0"
+                >+₹4,500.00</span
+              >
+            </button>
+          </li>
+
+          <li
+            data-type="sent"
+            data-title="Swiggy Instamart"
+            data-upi="swiggy@axisbank"
+            data-amt="-₹1,185.00"
+            data-date="11 Dec 2026, 02:18 PM"
+            data-utr="434756891023"
+            data-status="Completed"
+            class="tx-row"
+          >
+            <button
+              type="button"
+              class="w-full flex items-center justify-between gap-gutter-md p-gutter-lg text-left hover:bg-surface-container-high transition-colors duration-state-change"
+            >
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <div
+                  class="w-10 h-10 rounded-full bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0"
+                >
+                  <span
+                    class="material-symbols-outlined text-on-surface-variant text-[20px]"
+                    >shopping_bag</span
+                  >
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span
+                    class="font-title text-title-md text-on-surface truncate"
+                    >Swiggy Instamart</span
+                  >
+                  <span
+                    class="font-body text-body-sm text-on-surface-variant tabular-nums"
+                    >11 Dec, 02:18 PM</span
+                  >
+                </div>
+              </div>
+              <span
+                class="font-title text-title-md text-on-surface tabular-nums shrink-0"
+                >-₹1,185.00</span
+              >
+            </button>
+          </li>
+
+          <li
+            data-type="pending"
+            data-title="Airtel Postpaid"
+            data-upi="airtel.bill@hdfcbank"
+            data-amt="-₹999.00"
+            data-date="10 Dec 2026, 06:05 PM"
+            data-utr="434612098744"
+            data-status="Pending"
+            class="tx-row"
+          >
+            <button
+              type="button"
+              class="w-full flex items-center justify-between gap-gutter-md p-gutter-lg text-left hover:bg-surface-container-high transition-colors duration-state-change"
+            >
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <div
+                  class="w-10 h-10 rounded-full bg-warning-container flex items-center justify-center shrink-0"
+                >
+                  <span
+                    class="material-symbols-outlined text-warning text-[20px]"
+                    >schedule</span
+                  >
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span
+                    class="font-title text-title-md text-on-surface truncate"
+                    >Airtel Postpaid</span
+                  >
+                  <span class="font-body text-body-sm text-warning tabular-nums"
+                    >Pending • Processing</span
+                  >
+                </div>
+              </div>
+              <span
+                class="font-title text-title-md text-on-surface tabular-nums shrink-0"
+                >-₹999.00</span
+              >
+            </button>
+          </li>
+
+          <li
+            data-type="failed"
+            data-title="Uber India"
+            data-upi="uber.rides@okaxis"
+            data-amt="-₹284.00"
+            data-date="09 Dec 2026, 09:30 PM"
+            data-utr="434510293847"
+            data-status="Failed"
+            class="tx-row"
+          >
+            <button
+              type="button"
+              class="w-full flex items-center justify-between gap-gutter-md p-gutter-lg text-left hover:bg-surface-container-high transition-colors duration-state-change"
+            >
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <div
+                  class="w-10 h-10 rounded-full bg-error-container flex items-center justify-center shrink-0"
+                >
+                  <span class="material-symbols-outlined text-error text-[20px]"
+                    >error</span
+                  >
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span
+                    class="font-title text-title-md text-on-surface truncate"
+                    >Uber India</span
+                  >
+                  <span class="font-body text-body-sm text-error tabular-nums"
+                    >Failed • Bank timeout</span
+                  >
+                </div>
+              </div>
+              <span
+                class="font-title text-title-md text-on-surface-variant tabular-nums shrink-0"
+                >-₹284.00</span
+              >
+            </button>
+          </li>
+        </ul>
+
+        <div
+          id="emptyState"
+          hidden
+          class="bg-surface-container border border-outline-variant rounded-lg p-gutter-xl text-center flex flex-col items-center gap-gutter-sm"
+        >
+          <span
+            class="material-symbols-outlined text-on-surface-variant text-[32px]"
+            >receipt_long</span
+          >
+          <p class="font-title text-title-md text-on-surface">
+            No matching transactions
+          </p>
+          <p class="font-body text-body-sm text-on-surface-variant">
+            Try clearing your search or selecting another filter.
+          </p>
+        </div>
+      </main>
+
+      <!-- Transaction Details & Receipt Sheet -->
+      <div
+        id="detailModal"
+        hidden
+        class="fixed inset-0 z-40 bg-surface/90 flex items-end justify-center"
+      >
+        <div
+          class="w-full max-w-[390px] bg-surface-container border-t border-outline rounded-t-xl p-gutter-xl flex flex-col gap-gutter-lg"
+        >
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-primary uppercase"
+              >Payment Receipt</span
+            >
+            <button
+              id="closeDetailBtn"
+              type="button"
+              aria-label="Close receipt"
+              class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant"
+            >
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h3
+              id="detTitle"
+              class="font-headline text-headline-sm text-on-surface"
+            >
+              Blue Tokai Coffee
+            </h3>
+            <p
+              id="detAmt"
+              class="font-display text-display-lg-mobile text-on-surface tabular-nums"
+            >
+              -₹340.00
+            </p>
+            <span id="detStatus" class="font-label text-label-md text-success"
+              >Completed</span
+            >
+          </div>
+
+          <div
+            class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm"
+          >
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-sm text-on-surface-variant"
+                >UPI ID</span
+              >
+              <span id="detUpi" class="font-mono text-mono-sm text-on-surface"
+                >bluetokai@icici</span
+              >
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-sm text-on-surface-variant"
+                >Date &amp; Time</span
+              >
+              <span
+                id="detDate"
+                class="font-body text-body-sm text-on-surface tabular-nums"
+                >12 Dec 2026, 10:14 AM</span
+              >
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-sm text-on-surface-variant"
+                >UTR Number</span
+              >
+              <span
+                id="detUtr"
+                class="font-mono text-mono-sm text-on-surface tabular-nums"
+                >434819204110</span
+              >
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <a
+              href="../nexpay-shield/NexPayShield.html"
+              class="py-gutter-md rounded-DEFAULT bg-surface-container-high border border-outline text-on-surface font-label text-label-md text-center"
+              >Report Issue</a
+            >
+            <button
+              id="shareReceiptBtn"
+              type="button"
+              class="py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-md"
+            >
+              Share Receipt
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation Bar (Shared App Shell) -->
+      <nav
+        aria-label="Primary Navigation"
+        class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface-container-low border-t border-outline-variant px-gutter-lg py-gutter-sm"
+      >
+        <ul class="grid grid-cols-4 items-center">
+          <li>
+            <a
+              href="../home-dashboard/HomeDashboard.html"
+              class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-[22px]">home</span>
+              <span
+                class="font-label text-label-sm"
+                data-design-text-token="label-sm"
+                >Home</span
+              >
+            </a>
+          </li>
+          <li>
+            <a
+              href="../transaction-history/TransactionHistory.html"
+              aria-current="page"
+              class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-primary"
+            >
+              <span
+                class="material-symbols-outlined text-[22px]"
+                style="font-variation-settings: &#39;FILL&#39; 1;"
+                >receipt_long</span
+              >
+              <span
+                class="font-label text-label-sm"
+                data-design-text-token="label-sm"
+                >History</span
+              >
+            </a>
+          </li>
+          <li>
+            <a
+              href="../home-dashboard/HomeDashboard.html"
+              class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-[22px]">redeem</span>
+              <span
+                class="font-label text-label-sm"
+                data-design-text-token="label-sm"
+                >Rewards</span
+              >
+            </a>
+          </li>
+          <li>
+            <a
+              href="../home-dashboard/HomeDashboard.html"
+              class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-[22px]">person</span>
+              <span
+                class="font-label text-label-sm"
+                data-design-text-token="label-sm"
+                >Profile</span
+              >
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <script>
+      (function () {
+        var activeFilter = "all";
+        var searchEl = document.getElementById("txSearch");
+        var rows = document.querySelectorAll(".tx-row");
+        var emptyState = document.getElementById("emptyState");
+
+        function applyFilters() {
+          var q = searchEl.value.trim().toLowerCase();
+          var visibleCount = 0;
+          rows.forEach(function (row) {
+            var typeOk =
+              activeFilter === "all" ||
+              row.getAttribute("data-type") === activeFilter;
+            var textOk =
+              !q ||
+              row.getAttribute("data-title").toLowerCase().includes(q) ||
+              row.getAttribute("data-utr").includes(q) ||
+              row.getAttribute("data-upi").toLowerCase().includes(q);
+            row.hidden = !(typeOk && textOk);
+            if (!row.hidden) visibleCount++;
+          });
+          emptyState.hidden = visibleCount > 0;
+        }
+
+        document.querySelectorAll(".filter-chip").forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            activeFilter = chip.getAttribute("data-filter");
+            document.querySelectorAll(".filter-chip").forEach(function (c) {
+              c.className =
+                c === chip
+                  ? "filter-chip px-gutter-lg py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md shrink-0"
+                  : "filter-chip px-gutter-lg py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-md shrink-0";
+            });
+            applyFilters();
+          });
+        });
+
+        searchEl.addEventListener("input", applyFilters);
+
+        var detailModal = document.getElementById("detailModal");
+        rows.forEach(function (row) {
+          row.querySelector("button").addEventListener("click", function () {
+            document.getElementById("detTitle").textContent =
+              row.getAttribute("data-title");
+            document.getElementById("detAmt").textContent =
+              row.getAttribute("data-amt");
+            document.getElementById("detUpi").textContent =
+              row.getAttribute("data-upi");
+            document.getElementById("detDate").textContent =
+              row.getAttribute("data-date");
+            document.getElementById("detUtr").textContent =
+              row.getAttribute("data-utr");
+            var st = row.getAttribute("data-status");
+            var stEl = document.getElementById("detStatus");
+            stEl.textContent = st;
+            stEl.className =
+              st === "Completed"
+                ? "font-label text-label-md text-success"
+                : st === "Pending"
+                  ? "font-label text-label-md text-warning"
+                  : "font-label text-label-md text-error";
+            detailModal.hidden = false;
+          });
+        });
+
+        document
+          .getElementById("closeDetailBtn")
+          .addEventListener("click", function () {
+            detailModal.hidden = true;
+          });
+        document
+          .getElementById("shareReceiptBtn")
+          .addEventListener("click", function () {
+            this.textContent = "Receipt Copied";
+            setTimeout(() => {
+              this.textContent = "Share Receipt";
+              detailModal.hidden = true;
+            }, 1200);
+          });
+      })();
+    </script>
+
+    <script src="../../js/polish.js"></script>
+  </body>
+</html>

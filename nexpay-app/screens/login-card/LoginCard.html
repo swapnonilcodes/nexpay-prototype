@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>NexPay — Login (Security Card)</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              surface: "#0B0D10",
+              "on-surface": "#FFFFFF",
+              "surface-container-low": "#15181D",
+              "surface-container": "#1C2027",
+              "surface-container-high": "#252A33",
+              "on-surface-variant": "#A5A9B1",
+              primary: "#D4AF37",
+              "on-primary": "#0B0D10",
+              "primary-container": "#241A00",
+              "on-primary-container": "#F2D98D",
+              secondary: "#F2D98D",
+              "on-secondary": "#0B0D10",
+              outline: "#343A46",
+              "outline-variant": "#232730",
+              success: "#35C98A",
+              "on-success": "#0B0D10",
+              "success-container": "#0F2E22",
+              "on-success-container": "#35C98A",
+              error: "#F05B64",
+              "on-error": "#0B0D10",
+              "error-container": "#331317",
+              "on-error-container": "#F05B64",
+              warning: "#F2C94C",
+              "on-warning": "#0B0D10",
+              "warning-container": "#2E250B",
+              "on-warning-container": "#F2D98D",
+            },
+            borderRadius: {
+              sm: "4px",
+              DEFAULT: "6px",
+              md: "8px",
+              lg: "10px",
+              xl: "12px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "12px",
+              "gutter-lg": "16px",
+              "gutter-xl": "24px",
+              section: "28px",
+              "page-margin": "16px",
+            },
+            fontFamily: {
+              display: ['"Inter"', "sans-serif"],
+              headline: ['"Inter"', "sans-serif"],
+              title: ['"Inter"', "sans-serif"],
+              body: ['"Inter"', "sans-serif"],
+              label: ['"Inter"', "sans-serif"],
+              mono: ['"JetBrains Mono"', "monospace"],
+            },
+            fontSize: {
+              "display-lg": [
+                "40px",
+                {
+                  lineHeight: "48px",
+                  letterSpacing: "-0.75px",
+                  fontWeight: "700",
+                },
+              ],
+              "display-lg-mobile": [
+                "32px",
+                {
+                  lineHeight: "38px",
+                  letterSpacing: "-0.5px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.4px",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-md": [
+                "22px",
+                {
+                  lineHeight: "28px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-sm": [
+                "18px",
+                {
+                  lineHeight: "24px",
+                  letterSpacing: "-0.15px",
+                  fontWeight: "600",
+                },
+              ],
+              "title-lg": [
+                "16px",
+                { lineHeight: "22px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-md": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "body-lg": [
+                "15px",
+                { lineHeight: "22px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-md": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-sm": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "400",
+                },
+              ],
+              "label-lg": [
+                "14px",
+                {
+                  lineHeight: "18px",
+                  letterSpacing: "0.1px",
+                  fontWeight: "600",
+                },
+              ],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+              "label-sm": [
+                "11px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.3px",
+                  fontWeight: "500",
+                },
+              ],
+              "mono-md": [
+                "13px",
+                { lineHeight: "18px", letterSpacing: "0px", fontWeight: "500" },
+              ],
+              "mono-sm": [
+                "11px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.2px",
+                  fontWeight: "500",
+                },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "120ms",
+              "surface-enter": "220ms",
+              "surface-exit": "150ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined,
+      .material-symbols-rounded,
+      .material-symbols-sharp,
+      .material-icons {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body class="bg-surface text-on-surface font-body antialiased">
+    <div
+      class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface flex flex-col justify-between px-page-margin pt-gutter-lg pb-gutter-xl gap-gutter-lg"
+      data-stitch-vh="min-h-[884px]===min-h-screen"
+    >
+      <!-- Header & 3-Step Registration Progress -->
+      <header class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <a
+            href="../welcome/Welcome.html"
+            aria-label="Back to Welcome"
+            class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-[20px]"
+              >arrow_back</span
+            >
+          </a>
+          <span
+            class="px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-md text-primary tabular-nums"
+            data-design-text-token="label-md"
+            >Step 1 of 3</span
+          >
+        </div>
+        <div
+          aria-label="Registration progress: Step 1 of 3"
+          class="grid grid-cols-3 gap-gutter-xs"
+        >
+          <div class="h-1 rounded-full bg-primary"></div>
+          <div class="h-1 rounded-full bg-outline-variant"></div>
+          <div class="h-1 rounded-full bg-outline-variant"></div>
+        </div>
+      </header>
+
+      <!-- Top-Aligned Security Card Layout -->
+      <main class="flex-1 flex flex-col gap-gutter-xl pt-gutter-md">
+        <div class="flex flex-col gap-gutter-md">
+          <div
+            class="w-12 h-12 rounded-xl bg-primary-container border border-primary/40 flex items-center justify-center"
+          >
+            <span
+              class="material-symbols-outlined text-primary text-[24px]"
+              style="font-variation-settings: &#39;FILL&#39; 1;"
+              >phonelink_lock</span
+            >
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h1
+              class="font-headline text-headline-lg text-on-surface"
+              data-design-text-token="headline-lg"
+            >
+              Enter your mobile number
+            </h1>
+            <p
+              class="font-body text-body-md text-on-surface-variant text-pretty"
+              data-design-text-token="body-md"
+            >
+              Use the number linked to your Indian bank account for instant UPI
+              setup.
+            </p>
+          </div>
+        </div>
+
+        <!-- Elevated Input Card -->
+        <section
+          aria-label="Mobile Number Card"
+          class="bg-surface-container border border-primary/30 rounded-xl p-gutter-xl flex flex-col gap-gutter-md"
+        >
+          <div class="flex items-center justify-between">
+            <label
+              for="phoneInput"
+              class="font-label text-label-md text-on-surface"
+              data-design-text-token="label-md"
+              >Mobile Number</label
+            >
+            <span
+              id="phoneValidBadge"
+              hidden
+              class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-success"
+            >
+              <span class="material-symbols-outlined text-[14px]"
+                >check_circle</span
+              >
+              <span>Valid</span>
+            </span>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <div
+              class="h-14 bg-surface-container-low border border-outline rounded-lg px-gutter-md flex items-center gap-gutter-xs shrink-0"
+            >
+              <span class="font-title text-title-md text-primary tabular-nums"
+                >+91</span
+              >
+            </div>
+            <input
+              id="phoneInput"
+              type="tel"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              maxlength="10"
+              autocomplete="tel-national"
+              placeholder="10-digit number"
+              class="w-full h-14 bg-surface-container-low border border-outline rounded-lg px-gutter-lg font-mono text-title-lg text-on-surface placeholder:text-on-surface-variant/70 tabular-nums focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change"
+            />
+          </div>
+
+          <span
+            id="phoneError"
+            hidden
+            role="alert"
+            class="font-body text-body-sm text-error"
+            >Please enter a valid 10-digit Indian mobile number starting with
+            6–9.</span
+          >
+
+          <div
+            class="pt-gutter-sm border-t border-outline-variant flex items-center gap-gutter-sm"
+          >
+            <span
+              class="material-symbols-outlined text-primary text-[18px] shrink-0"
+              aria-hidden="true"
+              >sms</span
+            >
+            <span class="font-body text-body-sm text-on-surface-variant"
+              >A 6-digit OTP will be sent to verify your device.</span
+            >
+          </div>
+        </section>
+      </main>
+
+      <!-- Primary Action & Bottom Legal Footer -->
+      <footer class="flex flex-col gap-gutter-md pt-gutter-sm pb-gutter-xs">
+        <button
+          id="sendOtpBtn"
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          disabled
+          class="w-full bg-surface-container-high border border-outline text-on-surface-variant py-gutter-lg rounded-full font-label text-title-md cursor-not-allowed transition-colors duration-state-change"
+        >
+          <span data-design-text-token="title-md">Send Verification OTP</span>
+        </button>
+        <a
+          id="nextOtpLink"
+          href="../otp-verification-card/OtpVerificationCard.html"
+          hidden
+          >Next</a
+        >
+        <p
+          class="font-body text-body-sm text-on-surface-variant text-center"
+          data-design-text-token="body-sm"
+        >
+          By continuing, you agree to NexPay Terms &amp; Privacy Policy.
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var input = document.getElementById("phoneInput");
+        var err = document.getElementById("phoneError");
+        var validBadge = document.getElementById("phoneValidBadge");
+        var sendBtn = document.getElementById("sendOtpBtn");
+        var nextOtpLink = document.getElementById("nextOtpLink");
+        var baseInputClass =
+          "w-full h-14 bg-surface-container-low border rounded-lg px-gutter-lg font-mono text-title-lg text-on-surface placeholder:text-on-surface-variant/70 tabular-nums focus:ring-1 focus:outline-none transition-colors duration-state-change ";
+
+        function isValidIndianMobile(val) {
+          return /^[6-9]\d{9}$/.test(val);
+        }
+
+        function updateState(showInvalidOnPartial) {
+          var digits = input.value.replace(/\D/g, "").slice(0, 10);
+          if (input.value !== digits) input.value = digits;
+
+          var valid = isValidIndianMobile(digits);
+          var invalidComplete = digits.length === 10 && !valid;
+          var invalidSubmit = showInvalidOnPartial && !valid;
+
+          if (valid) {
+            input.className =
+              baseInputClass +
+              "border-success focus:border-success focus:ring-success";
+            err.hidden = true;
+            validBadge.hidden = false;
+            sendBtn.disabled = false;
+            sendBtn.className =
+              "w-full bg-primary text-on-primary py-gutter-lg rounded-full font-label text-title-md hover:bg-secondary cursor-pointer transition-colors duration-state-change";
+          } else if (invalidComplete || invalidSubmit) {
+            input.className =
+              baseInputClass +
+              "border-error focus:border-error focus:ring-error";
+            err.hidden = false;
+            validBadge.hidden = true;
+            sendBtn.disabled = true;
+            sendBtn.className =
+              "w-full bg-surface-container-high border border-outline text-on-surface-variant py-gutter-lg rounded-full font-label text-title-md cursor-not-allowed transition-colors duration-state-change";
+          } else {
+            input.className =
+              baseInputClass +
+              "border-outline focus:border-primary focus:ring-primary";
+            err.hidden = true;
+            validBadge.hidden = true;
+            sendBtn.disabled = true;
+            sendBtn.className =
+              "w-full bg-surface-container-high border border-outline text-on-surface-variant py-gutter-lg rounded-full font-label text-title-md cursor-not-allowed transition-colors duration-state-change";
+          }
+        }
+
+        input.addEventListener("input", function () {
+          updateState(false);
+        });
+        sendBtn.addEventListener("click", function () {
+          var digits = input.value.replace(/\D/g, "").slice(0, 10);
+          if (!isValidIndianMobile(digits)) {
+            updateState(true);
+            return;
+          }
+          nextOtpLink.setAttribute(
+            "href",
+            "../otp-verification-card/OtpVerificationCard.html?phone=" +
+              encodeURIComponent(digits),
+          );
+          nextOtpLink.click();
+        });
+
+        updateState(false);
+      })();
+    </script>
+
+    <script src="../../js/polish.js"></script>
+  </body>
+</html>
